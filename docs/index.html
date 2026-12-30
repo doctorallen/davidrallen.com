@@ -25,7 +25,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:28px}
-body{margin:0;background-color:var(--bg);background-image:linear-gradient(#0A1420 1px,transparent 1px),linear-gradient(90deg,#0A1420 1px,transparent 1px);background-size:60px 60px;background-position:50% 0;color:var(--tx);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background-color:var(--bg);color:var(--tx);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}
@@ -56,11 +56,11 @@ ul,ol{list-style:none}
 
 /* ---------- hero: what I'm doing now ---------- */
 .hero{position:relative;min-height:max(100svh,640px);display:flex;flex-direction:column;overflow:hidden}
-.stars{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;opacity:.7}
-.plot{position:absolute;z-index:-1;right:-220px;top:-420px;width:1180px;max-width:none;height:1180px;pointer-events:none}
+/* The tactical plot, drawn behind the whole page. */
+.nav-bg{position:fixed;left:0;top:0;z-index:-1;width:100%;height:100vh;height:100lvh;pointer-events:none}
 .hero-in{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center;width:100%;padding-top:56px;padding-bottom:36px}
-.sig{width:min(340px,70vw);height:auto;overflow:visible;margin-left:-14px}
-.sig path{fill:none;stroke-width:34;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation:ink var(--d) cubic-bezier(.4,.1,.6,.9) var(--t) forwards}
+.sig{width:min(540px,100%);height:auto;overflow:visible;margin-left:-6px}
+.sig path{fill:none;stroke-width:46;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation:ink var(--d) var(--e,cubic-bezier(.3,.1,.6,1)) var(--t) forwards}
 @keyframes ink{0%{opacity:1;stroke-dashoffset:1}100%{opacity:1;stroke-dashoffset:0}}
 .role{margin-top:10px;font:600 clamp(21px,2.7vw,30px)/1.2 var(--head);letter-spacing:.02em;color:#fff}
 .role span{display:block;margin-top:6px;font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
@@ -72,14 +72,16 @@ ul,ol{list-style:none}
 .team b{display:block;font:600 16px/1.3 var(--head);letter-spacing:.02em;color:#fff}
 .team p{margin-top:6px;font-size:14.5px;line-height:1.5;color:var(--mu)}
 .hero .btns{margin-top:24px}
-.me{position:relative;justify-self:end;width:300px}
-.photo{position:relative;aspect-ratio:6/7;overflow:hidden;background:var(--panel);border:1px solid var(--blue);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--rule)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.05)}
-.me::after{content:"DRA-0001 \00B7  ON STATION";display:block;margin-top:14px;font:500 10px var(--mono);letter-spacing:.2em;color:var(--dim)}
-.strip{position:relative;z-index:1;flex:0 0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;width:100%;padding-top:16px;padding-bottom:22px;border-top:1px solid var(--rule)}
-.strip span{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.strip span::after{content:"_";animation:blink 1s steps(2) infinite}
-@keyframes blink{to{opacity:0}}
+/* The headshot is the plot's HOME body: a disc at the centre of the rings, inside a bearing ring that turns.
+   The canvas puts the lock brackets round it. */
+.me{--p:232px;position:relative;justify-self:end;width:300px;display:grid;justify-items:center}
+.photo{position:relative;width:var(--p);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--panel);border:1px solid var(--blue);box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--rule),0 0 44px rgba(154,208,234,.14)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.12) brightness(.95)}
+.photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(170deg,rgba(154,208,234,.55),rgba(47,95,128,.5));mix-blend-mode:color;opacity:.55}
+.photo::after{content:"";position:absolute;inset:0;z-index:2;border-radius:50%;background:radial-gradient(closest-side,transparent 68%,rgba(4,6,11,.6) 100%),repeating-linear-gradient(0deg,rgba(4,6,11,.22) 0 1px,transparent 1px 3px)}
+.me::before{content:"";position:absolute;left:50%;top:calc(var(--p)/2 + 1px);width:calc(var(--p) + 52px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(var(--blue) 0 .5deg,transparent .5deg 30deg),repeating-conic-gradient(var(--rule) 0 .5deg,transparent .5deg 5deg);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));translate:-50% -50%;animation:turn 240s linear infinite;pointer-events:none}
+@keyframes turn{to{rotate:-360deg}}
+.me::after{content:"HOME \00B7  DRA-0001 \00B7  ON STATION";display:block;margin-top:52px;font:500 10px var(--mono);letter-spacing:.2em;color:var(--dim);white-space:nowrap}
 
 /* ---------- sections ---------- */
 section{position:relative;padding:92px 0}
@@ -88,7 +90,7 @@ section{position:relative;padding:92px 0}
 .eyebrow{font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 .sec-h h2{margin-top:8px;font:600 clamp(26px,3.4vw,34px)/1.15 var(--head);letter-spacing:.02em;color:#fff}
 .lede{margin-top:18px;max-width:640px;font-size:18px;color:var(--mu)}
-.card{border:1px solid var(--line);background:var(--corners),var(--panel)}
+.card{border:1px solid var(--line);background:var(--corners),rgba(7,11,18,.45)}
 .js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.3,.7,.2,1);transition-delay:calc(var(--k,0)*70ms)}
 .js .rv.in{opacity:1;transform:none}
 
@@ -119,7 +121,7 @@ section{position:relative;padding:92px 0}
 .cap{margin-top:14px;font:400 12px var(--mono);letter-spacing:.06em;color:var(--dim)}
 
 /* ---------- journey ---------- */
-#journey{background:rgba(7,11,18,.86);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#journey{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .tl{position:relative;display:grid;gap:14px}
 .tl::before{content:"";position:absolute;left:147px;top:26px;bottom:26px;width:1px;background:var(--rule)}
 .beat{--c:var(--blue);position:relative;display:grid;grid-template-columns:148px minmax(0,1fr);align-items:start}
@@ -160,7 +162,9 @@ footer p{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase
 @media (max-width:900px){
   section{padding:72px 0}
   .hero-in{grid-template-columns:minmax(0,1fr) 200px;gap:28px;align-items:start}
-  .me{width:200px;margin-top:24px}
+  .me{--p:150px;width:200px;margin-top:40px}
+  .me::after{content:"HOME \00B7  ON STATION"}
+  .sig{width:min(420px,100%)}
   .teams{grid-column:1/-1}
   .r-grid{grid-template-columns:1fr}
   .side{grid-template-columns:1fr 1fr}
@@ -182,7 +186,7 @@ footer p{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase
   .hero{min-height:0}
   .hero-in{display:block;padding-top:36px;padding-bottom:28px}
   .me{display:none}
-  .sig{width:min(250px,66vw);margin-left:-10px}
+  .sig{width:min(340px,92vw);margin-left:-4px}
   .now-l{margin-top:20px}
   .now-p{font-size:16.5px}
   .teams{grid-template-columns:1fr;gap:8px;margin-top:14px}
@@ -190,8 +194,6 @@ footer p{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase
   .team p{margin-top:4px;font-size:14px}
   .hero .btns{margin-top:18px}
   .btn{padding:10px 14px;font-size:12px}
-  .plot{right:-380px;top:-400px;width:860px;height:860px;opacity:.8}
-  .strip{padding-bottom:16px}
   section{padding:56px 0}
   .sec-h{margin-bottom:30px}
   .lede{font-size:16.5px}
@@ -210,11 +212,13 @@ footer p{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .sig path{animation:none;opacity:1;stroke-dashoffset:0}
+  .me::before{animation:none}
   .js .rv{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
 <body>
+<canvas class="nav-bg" aria-hidden="true"></canvas>
 
 <nav class="snav" aria-label="Sections">
   <ul>
@@ -227,12 +231,10 @@ footer p{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase
 </nav>
 
 <header class="hero" id="top">
-  <div class="stars" aria-hidden="true"></div>
   <div class="hero-in wrap">
-    <svg class="plot" viewBox="0 0 1200 1200" aria-hidden="true"><defs><filter id="glow" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="5"/></filter></defs><circle cx="600" cy="600" r="110" fill="none" stroke="#12263A" stroke-width="1"/><circle cx="600" cy="600" r="180" fill="none" stroke="#1D3A52" stroke-width="1"/><circle cx="600" cy="600" r="250" fill="none" stroke="#12263A" stroke-width="1"/><circle cx="600" cy="600" r="320" fill="none" stroke="#1D3A52" stroke-width="1"/><circle cx="600" cy="600" r="390" fill="none" stroke="#12263A" stroke-width="1"/><circle cx="600" cy="600" r="460" fill="none" stroke="#1D3A52" stroke-width="1"/><circle cx="600" cy="600" r="530" fill="none" stroke="#12263A" stroke-width="1"/><line x1="1130.0" y1="600.0" x2="1146.0" y2="600.0" stroke="#2F5F80" stroke-width="1"/><line x1="1128.0" y1="646.2" x2="1135.0" y2="646.8" stroke="#1D3A52" stroke-width="1"/><line x1="1121.9" y1="692.0" x2="1128.8" y2="693.2" stroke="#1D3A52" stroke-width="1"/><line x1="1111.9" y1="737.2" x2="1118.7" y2="739.0" stroke="#1D3A52" stroke-width="1"/><line x1="1098.0" y1="781.3" x2="1104.6" y2="783.7" stroke="#1D3A52" stroke-width="1"/><line x1="1080.3" y1="824.0" x2="1086.7" y2="826.9" stroke="#1D3A52" stroke-width="1"/><line x1="1059.0" y1="865.0" x2="1072.8" y2="873.0" stroke="#2F5F80" stroke-width="1"/><line x1="1034.2" y1="904.0" x2="1039.9" y2="908.0" stroke="#1D3A52" stroke-width="1"/><line x1="1006.0" y1="940.7" x2="1011.4" y2="945.2" stroke="#1D3A52" stroke-width="1"/><line x1="974.8" y1="974.8" x2="979.7" y2="979.7" stroke="#1D3A52" stroke-width="1"/><line x1="940.7" y1="1006.0" x2="945.2" y2="1011.4" stroke="#1D3A52" stroke-width="1"/><line x1="904.0" y1="1034.2" x2="908.0" y2="1039.9" stroke="#1D3A52" stroke-width="1"/><line x1="865.0" y1="1059.0" x2="873.0" y2="1072.8" stroke="#2F5F80" stroke-width="1"/><line x1="824.0" y1="1080.3" x2="826.9" y2="1086.7" stroke="#1D3A52" stroke-width="1"/><line x1="781.3" y1="1098.0" x2="783.7" y2="1104.6" stroke="#1D3A52" stroke-width="1"/><line x1="737.2" y1="1111.9" x2="739.0" y2="1118.7" stroke="#1D3A52" stroke-width="1"/><line x1="692.0" y1="1121.9" x2="693.2" y2="1128.8" stroke="#1D3A52" stroke-width="1"/><line x1="646.2" y1="1128.0" x2="646.8" y2="1135.0" stroke="#1D3A52" stroke-width="1"/><line x1="600.0" y1="1130.0" x2="600.0" y2="1146.0" stroke="#2F5F80" stroke-width="1"/><line x1="553.8" y1="1128.0" x2="553.2" y2="1135.0" stroke="#1D3A52" stroke-width="1"/><line x1="508.0" y1="1121.9" x2="506.8" y2="1128.8" stroke="#1D3A52" stroke-width="1"/><line x1="462.8" y1="1111.9" x2="461.0" y2="1118.7" stroke="#1D3A52" stroke-width="1"/><line x1="418.7" y1="1098.0" x2="416.3" y2="1104.6" stroke="#1D3A52" stroke-width="1"/><line x1="376.0" y1="1080.3" x2="373.1" y2="1086.7" stroke="#1D3A52" stroke-width="1"/><line x1="335.0" y1="1059.0" x2="327.0" y2="1072.8" stroke="#2F5F80" stroke-width="1"/><line x1="296.0" y1="1034.2" x2="292.0" y2="1039.9" stroke="#1D3A52" stroke-width="1"/><line x1="259.3" y1="1006.0" x2="254.8" y2="1011.4" stroke="#1D3A52" stroke-width="1"/><line x1="225.2" y1="974.8" x2="220.3" y2="979.7" stroke="#1D3A52" stroke-width="1"/><line x1="194.0" y1="940.7" x2="188.6" y2="945.2" stroke="#1D3A52" stroke-width="1"/><line x1="165.8" y1="904.0" x2="160.1" y2="908.0" stroke="#1D3A52" stroke-width="1"/><line x1="141.0" y1="865.0" x2="127.2" y2="873.0" stroke="#2F5F80" stroke-width="1"/><line x1="119.7" y1="824.0" x2="113.3" y2="826.9" stroke="#1D3A52" stroke-width="1"/><line x1="102.0" y1="781.3" x2="95.4" y2="783.7" stroke="#1D3A52" stroke-width="1"/><line x1="88.1" y1="737.2" x2="81.3" y2="739.0" stroke="#1D3A52" stroke-width="1"/><line x1="78.1" y1="692.0" x2="71.2" y2="693.2" stroke="#1D3A52" stroke-width="1"/><line x1="72.0" y1="646.2" x2="65.0" y2="646.8" stroke="#1D3A52" stroke-width="1"/><line x1="70.0" y1="600.0" x2="54.0" y2="600.0" stroke="#2F5F80" stroke-width="1"/><line x1="72.0" y1="553.8" x2="65.0" y2="553.2" stroke="#1D3A52" stroke-width="1"/><line x1="78.1" y1="508.0" x2="71.2" y2="506.8" stroke="#1D3A52" stroke-width="1"/><line x1="88.1" y1="462.8" x2="81.3" y2="461.0" stroke="#1D3A52" stroke-width="1"/><line x1="102.0" y1="418.7" x2="95.4" y2="416.3" stroke="#1D3A52" stroke-width="1"/><line x1="119.7" y1="376.0" x2="113.3" y2="373.1" stroke="#1D3A52" stroke-width="1"/><line x1="141.0" y1="335.0" x2="127.2" y2="327.0" stroke="#2F5F80" stroke-width="1"/><line x1="165.8" y1="296.0" x2="160.1" y2="292.0" stroke="#1D3A52" stroke-width="1"/><line x1="194.0" y1="259.3" x2="188.6" y2="254.8" stroke="#1D3A52" stroke-width="1"/><line x1="225.2" y1="225.2" x2="220.3" y2="220.3" stroke="#1D3A52" stroke-width="1"/><line x1="259.3" y1="194.0" x2="254.8" y2="188.6" stroke="#1D3A52" stroke-width="1"/><line x1="296.0" y1="165.8" x2="292.0" y2="160.1" stroke="#1D3A52" stroke-width="1"/><line x1="335.0" y1="141.0" x2="327.0" y2="127.2" stroke="#2F5F80" stroke-width="1"/><line x1="376.0" y1="119.7" x2="373.1" y2="113.3" stroke="#1D3A52" stroke-width="1"/><line x1="418.7" y1="102.0" x2="416.3" y2="95.4" stroke="#1D3A52" stroke-width="1"/><line x1="462.8" y1="88.1" x2="461.0" y2="81.3" stroke="#1D3A52" stroke-width="1"/><line x1="508.0" y1="78.1" x2="506.8" y2="71.2" stroke="#1D3A52" stroke-width="1"/><line x1="553.8" y1="72.0" x2="553.2" y2="65.0" stroke="#1D3A52" stroke-width="1"/><line x1="600.0" y1="70.0" x2="600.0" y2="54.0" stroke="#2F5F80" stroke-width="1"/><line x1="646.2" y1="72.0" x2="646.8" y2="65.0" stroke="#1D3A52" stroke-width="1"/><line x1="692.0" y1="78.1" x2="693.2" y2="71.2" stroke="#1D3A52" stroke-width="1"/><line x1="737.2" y1="88.1" x2="739.0" y2="81.3" stroke="#1D3A52" stroke-width="1"/><line x1="781.3" y1="102.0" x2="783.7" y2="95.4" stroke="#1D3A52" stroke-width="1"/><line x1="824.0" y1="119.7" x2="826.9" y2="113.3" stroke="#1D3A52" stroke-width="1"/><line x1="865.0" y1="141.0" x2="873.0" y2="127.2" stroke="#2F5F80" stroke-width="1"/><line x1="904.0" y1="165.8" x2="908.0" y2="160.1" stroke="#1D3A52" stroke-width="1"/><line x1="940.7" y1="194.0" x2="945.2" y2="188.6" stroke="#1D3A52" stroke-width="1"/><line x1="974.8" y1="225.2" x2="979.7" y2="220.3" stroke="#1D3A52" stroke-width="1"/><line x1="1006.0" y1="259.3" x2="1011.4" y2="254.8" stroke="#1D3A52" stroke-width="1"/><line x1="1034.2" y1="296.0" x2="1039.9" y2="292.0" stroke="#1D3A52" stroke-width="1"/><line x1="1059.0" y1="335.0" x2="1072.8" y2="327.0" stroke="#2F5F80" stroke-width="1"/><line x1="1080.3" y1="376.0" x2="1086.7" y2="373.1" stroke="#1D3A52" stroke-width="1"/><line x1="1098.0" y1="418.7" x2="1104.6" y2="416.3" stroke="#1D3A52" stroke-width="1"/><line x1="1111.9" y1="462.8" x2="1118.7" y2="461.0" stroke="#1D3A52" stroke-width="1"/><line x1="1121.9" y1="508.0" x2="1128.8" y2="506.8" stroke="#1D3A52" stroke-width="1"/><line x1="1128.0" y1="553.8" x2="1135.0" y2="553.2" stroke="#1D3A52" stroke-width="1"/><path d="M10,600 H1190 M600,10 V1190" stroke="#12263A" stroke-width="1"/><path d="M 1150,420 Q 1010,990 570,1128" fill="none" stroke="#5AA9DE" stroke-width="1.5" stroke-dasharray="3 9" opacity=".8"/><g stroke="#D4922C" stroke-width="1.5" fill="none"><path d="M540,1121 v-7 h7 M561,1114 h7 v7 M568,1135 v7 h-7 M547,1142 h-7 v-7"/><path d="M554,1123 l5,5 -5,5 -5,-5z" fill="#D4922C"/></g><ellipse cx="600" cy="600" rx="92" ry="9" fill="none" stroke="#DCA24A" stroke-width="6" filter="url(#glow)" opacity=".8"/><circle cx="600" cy="600" r="37" fill="none" stroke="#DCA24A" stroke-width="5" filter="url(#glow)" opacity=".7"/><circle cx="600" cy="600" r="36" fill="none" stroke="#F3D9A4" stroke-width="2.5"/><circle cx="600" cy="600" r="34" fill="#000"/><ellipse cx="600" cy="601" rx="92" ry="7" fill="none" stroke="#F3D9A4" stroke-width="2.5"/><path d="M566,598 A34 34 0 0 1 634,598" fill="#000"/></svg>
     <div>
       <h1 class="sr">David Allen</h1>
-      <svg class="sig" viewBox="0 0 791 396" role="img" aria-label="David Allen, signed"><title>David Allen</title><defs><filter id="sig-gold" color-interpolation-filters="sRGB"><feFlood flood-color="#D4922C"/><feComposite in2="SourceAlpha" operator="in"/></filter><mask id="sig-m" maskUnits="userSpaceOnUse" x="0" y="0" width="791" height="396"><g style="stroke:#fff"><path class="sm" pathLength="1" d="M177.0,51.0 C176.5,53.3 176.8,55.8 174.0,65.0 C171.2,74.2 166.2,86.0 160.0,106.0 C153.8,126.0 145.0,159.2 137.0,185.0 C129.0,210.8 117.2,246.0 112.0,261.0 C106.8,276.0 107.3,271.0 106.0,275.0 C104.7,279.0 104.3,283.3 104.0,285.0" style="--d:0.070s;--t:0.300s"/><path class="sm" pathLength="1" d="M27.0,140.0 C26.8,139.8 25.8,140.0 26.0,139.0 C26.2,138.0 25.8,136.8 28.0,134.0 C30.2,131.2 34.7,126.0 39.0,122.0 C43.3,118.0 48.0,114.3 54.0,110.0 C60.0,105.7 67.2,100.8 75.0,96.0 C82.8,91.2 90.7,86.5 101.0,81.0 C111.3,75.5 126.2,68.0 137.0,63.0 C147.8,58.0 159.3,53.3 166.0,51.0 C172.7,48.7 174.3,50.2 177.0,49.0 C179.7,47.8 180.5,44.8 182.0,44.0 C183.5,43.2 178.7,45.8 186.0,44.0 C193.3,42.2 214.3,35.5 226.0,33.0 C237.7,30.5 249.5,29.7 256.0,29.0 C262.5,28.3 260.7,28.5 265.0,29.0 C269.3,29.5 277.5,30.7 282.0,32.0 C286.5,33.3 288.7,34.5 292.0,37.0 C295.3,39.5 299.5,43.3 302.0,47.0 C304.5,50.7 306.2,55.2 307.0,59.0 C307.8,62.8 306.8,68.0 307.0,70.0 C307.2,72.0 308.0,68.8 308.0,71.0 C308.0,73.2 307.7,78.8 307.0,83.0 C306.3,87.2 305.8,90.3 304.0,96.0 C302.2,101.7 300.5,108.3 296.0,117.0 C291.5,125.7 284.5,137.7 277.0,148.0 C269.5,158.3 263.3,166.2 251.0,179.0 C238.7,191.8 224.0,206.7 203.0,225.0 C182.0,243.3 146.0,272.7 125.0,289.0 C104.0,305.3 87.8,315.7 77.0,323.0 C66.2,330.3 64.2,330.8 60.0,333.0 C55.8,335.2 53.8,335.7 52.0,336.0 C50.2,336.3 49.5,335.2 49.0,335.0" style="--d:0.190s;--t:0.408s"/><path class="sm" pathLength="1" d="M290.0,193.0 C289.5,192.8 288.7,191.8 287.0,192.0 C285.3,192.2 282.8,192.2 280.0,194.0 C277.2,195.8 274.3,198.2 270.0,203.0 C265.7,207.8 258.8,216.3 254.0,223.0 C249.2,229.7 245.3,235.5 241.0,243.0 C236.7,250.5 231.0,261.2 228.0,268.0 C225.0,274.8 223.8,280.2 223.0,284.0 C222.2,287.8 222.5,289.5 223.0,291.0 C223.5,292.5 224.2,293.2 226.0,293.0 C227.8,292.8 228.5,294.8 234.0,290.0 C239.5,285.2 253.8,268.7 259.0,264.0 C264.2,259.3 264.0,262.3 265.0,262.0" style="--d:0.070s;--t:0.654s"/><path class="sm" pathLength="1" d="M295.0,189.0 C294.3,189.8 292.0,191.2 291.0,194.0 C290.0,196.8 290.5,201.5 289.0,206.0 C287.5,210.5 285.0,213.3 282.0,221.0 C279.0,228.7 273.7,245.3 271.0,252.0 C268.3,258.7 266.5,259.2 266.0,261.0 C265.5,262.8 267.8,261.2 268.0,263.0 C268.2,264.8 269.2,263.5 267.0,272.0 C264.8,280.5 257.3,305.2 255.0,314.0 C252.7,322.8 253.2,322.2 253.0,325.0 C252.8,327.8 253.8,330.0 254.0,331.0" style="--d:0.070s;--t:0.750s"/><path class="sm" pathLength="1" d="M327.0,188.0 C326.7,188.8 325.5,190.0 325.0,193.0 C324.5,196.0 327.5,190.0 324.0,206.0 C320.5,222.0 307.7,271.8 304.0,289.0 C300.3,306.2 301.8,305.3 302.0,309.0 C302.2,312.7 303.2,311.3 305.0,311.0 C306.8,310.7 310.8,309.5 313.0,307.0 C315.2,304.5 313.2,308.8 318.0,296.0 C322.8,283.2 338.0,241.7 342.0,230.0 C346.0,218.3 341.5,227.5 342.0,226.0 C342.5,224.5 344.5,221.8 345.0,221.0" style="--d:0.070s;--t:0.858s"/><path class="sm" pathLength="1" d="M383.0,212.0 C381.3,216.0 376.7,225.8 373.0,236.0 C369.3,246.2 364.5,263.2 361.0,273.0 C357.5,282.8 353.3,291.0 352.0,295.0 C350.7,299.0 352.8,296.7 353.0,297.0" style="--d:0.070s;--t:0.948s"/><path class="sm" pathLength="1" d="M397.0,177.0 C396.3,179.2 393.7,187.8 393.0,190.0" style="--d:0.070s;--t:1.052s"/><path class="sm" pathLength="1" d="M496.0,70.0 C495.3,72.7 492.7,82.5 492.0,86.0 C491.3,89.5 492.8,87.5 492.0,91.0 C491.2,94.5 489.7,96.3 487.0,107.0 C484.3,117.7 479.7,140.8 476.0,155.0 C472.3,169.2 469.0,179.7 465.0,192.0 C461.0,204.3 456.5,217.3 452.0,229.0 C447.5,240.7 442.2,253.3 438.0,262.0 C433.8,270.7 428.8,277.5 427.0,281.0 C425.2,284.5 428.7,280.5 427.0,283.0 C425.3,285.5 420.0,293.3 417.0,296.0 C414.0,298.7 410.8,298.7 409.0,299.0 C407.2,299.3 407.0,299.5 406.0,298.0 C405.0,296.5 403.5,292.8 403.0,290.0 C402.5,287.2 401.2,289.0 403.0,281.0 C404.8,273.0 410.2,252.7 414.0,242.0 C417.8,231.3 421.8,224.7 426.0,217.0 C430.2,209.3 436.8,199.8 439.0,196.0 C441.2,192.2 436.5,197.7 439.0,194.0 C441.5,190.3 451.5,177.3 454.0,174.0" style="--d:0.103s;--t:1.159s"/><path class="sm" pathLength="1" d="M479.0,305.0 C479.3,304.8 476.2,316.2 481.0,304.0 C485.8,291.8 502.7,245.0 508.0,232.0 C513.3,219.0 512.0,228.5 513.0,226.0 C514.0,223.5 512.7,221.5 514.0,217.0 C515.3,212.5 515.0,212.8 521.0,199.0 C527.0,185.2 544.7,145.7 550.0,134.0 C555.3,122.3 551.5,130.7 553.0,129.0 C554.5,127.3 556.0,128.3 559.0,124.0 C562.0,119.7 566.8,109.5 571.0,103.0 C575.2,96.5 580.2,89.7 584.0,85.0 C587.8,80.3 591.0,77.0 594.0,75.0 C597.0,73.0 600.0,72.7 602.0,73.0 C604.0,73.3 605.3,73.8 606.0,77.0 C606.7,80.2 607.0,84.8 606.0,92.0 C605.0,99.2 602.3,110.8 600.0,120.0 C597.7,129.2 595.5,136.7 592.0,147.0 C588.5,157.3 581.7,174.2 579.0,182.0 C576.3,189.8 577.8,190.0 576.0,194.0 C574.2,198.0 569.7,201.8 568.0,206.0 C566.3,210.2 570.5,207.2 566.0,219.0 C561.5,230.8 545.3,266.5 541.0,277.0 C536.7,287.5 541.8,277.7 540.0,282.0 C538.2,286.3 531.7,299.5 530.0,303.0" style="--d:0.136s;--t:1.296s"/><path class="sm" pathLength="1" d="M514.0,227.0 C515.2,226.8 514.2,229.2 521.0,226.0 C527.8,222.8 547.3,211.5 555.0,208.0 C562.7,204.5 565.0,205.5 567.0,205.0" style="--d:0.070s;--t:1.458s"/><path class="sm" pathLength="1" d="M656.0,65.0 C656.0,65.7 657.7,64.5 656.0,69.0 C654.3,73.5 658.3,58.2 646.0,92.0 C633.7,125.8 595.7,231.8 582.0,272.0 C568.3,312.2 567.0,322.8 564.0,333.0" style="--d:0.075s;--t:1.566s"/><path class="sm" pathLength="1" d="M685.0,65.0 C681.2,76.5 673.7,102.2 662.0,134.0 C650.3,165.8 624.7,229.0 615.0,256.0 C605.3,283.0 605.8,289.3 604.0,296.0" style="--d:0.070s;--t:1.698s"/><path class="sm" pathLength="1" d="M653.0,250.0 C655.2,248.8 662.2,245.8 666.0,243.0 C669.8,240.2 673.5,236.2 676.0,233.0 C678.5,229.8 680.0,226.7 681.0,224.0 C682.0,221.3 682.0,219.7 682.0,217.0 C682.0,214.3 681.7,210.0 681.0,208.0 C680.3,206.0 680.0,205.7 678.0,205.0 C676.0,204.3 671.2,203.8 669.0,204.0 C666.8,204.2 666.7,204.7 665.0,206.0 C663.3,207.3 661.7,208.3 659.0,212.0 C656.3,215.7 651.7,221.8 649.0,228.0 C646.3,234.2 644.0,243.2 643.0,249.0 C642.0,254.8 642.3,258.8 643.0,263.0 C643.7,267.2 645.2,271.0 647.0,274.0 C648.8,277.0 651.5,279.3 654.0,281.0 C656.5,282.7 659.5,283.5 662.0,284.0 C664.5,284.5 666.5,284.3 669.0,284.0 C671.5,283.7 675.3,282.7 677.0,282.0 C678.7,281.3 677.2,280.8 679.0,280.0 C680.8,279.2 686.5,277.5 688.0,277.0" style="--d:0.070s;--t:1.793s"/><path class="sm" pathLength="1" d="M722.0,230.0 C721.0,233.7 717.0,247.3 716.0,252.0 C715.0,256.7 716.5,254.8 716.0,258.0 C715.5,261.2 713.5,268.8 713.0,271.0" style="--d:0.070s;--t:1.886s"/><path class="sm" pathLength="1" d="M721.0,211.0 C720.7,211.5 719.3,211.8 719.0,214.0 C718.7,216.2 719.2,222.2 719.0,224.0 C718.8,225.8 717.8,224.2 718.0,225.0 C718.2,225.8 719.7,228.3 720.0,229.0" style="--d:0.070s;--t:1.980s"/><path class="sm" pathLength="1" d="M724.0,229.0 C724.5,228.7 724.7,232.0 727.0,227.0 C729.3,222.0 734.2,207.3 738.0,199.0 C741.8,190.7 747.5,181.2 750.0,177.0 C752.5,172.8 751.3,174.7 753.0,174.0 C754.7,173.3 758.5,172.8 760.0,173.0 C761.5,173.2 761.5,173.5 762.0,175.0 C762.5,176.5 762.8,177.5 763.0,182.0 C763.2,186.5 764.2,187.8 763.0,202.0 C761.8,216.2 757.7,254.3 756.0,267.0 C754.3,279.7 753.5,274.8 753.0,278.0 C752.5,281.2 753.0,284.7 753.0,286.0" style="--d:0.070s;--t:2.065s"/></g></mask></defs><image href="assets/signature.png" width="791" height="396" filter="url(#sig-gold)" mask="url(#sig-m)"/></svg>
+      <svg class="sig" viewBox="20 150 2850 580" role="img" aria-label="David Allen, signed"><title>David Allen</title><defs><filter id="sig-gold" color-interpolation-filters="sRGB"><feFlood flood-color="#D4922C"/><feComposite in2="SourceAlpha" operator="in"/></filter><mask id="sig-m" maskUnits="userSpaceOnUse" x="0" y="0" width="2911" height="825"><g style="stroke:#fff"><path class="sm" pathLength="1" d="M45,255 C88,250 208,236 300,225 C392,214 508,194 600,187 C692,180 767,180 850,180 C933,180 1025,182 1100,187 C1175,192 1233,201 1300,210 C1367,219 1433,227 1500,240 C1567,253 1642,275 1700,290 C1758,305 1812,319 1850,330 C1888,341 1922,348 1930,355 C1938,362 1938,368 1900,375 C1862,382 1767,391 1700,400 C1633,409 1550,423 1500,430 C1450,437 1430,438 1400,441 C1370,444 1333,449 1320,451" style="--d:0.557s;--t:0.300s;--e:cubic-bezier(.3,.1,.7,.7)"/><path class="sm" pathLength="1" d="M1320,451 C1300,454 1240,465 1200,472 C1160,479 1100,489 1080,492" style="--d:0.054s;--t:0.857s;--e:linear;stroke-width:22"/><path class="sm" pathLength="1" d="M1080,492 C1057,495 1003,500 940,510 C877,520 773,538 700,553 C627,568 567,584 500,600 C433,616 367,634 300,650 C233,666 117,702 100,698 C83,694 158,650 200,625 C242,600 300,569 350,545 C400,521 442,501 500,480 C558,459 617,442 700,420 C783,398 917,368 1000,350 C1083,332 1142,321 1200,310 C1258,299 1314,290 1350,285 C1386,280 1423,275 1415,278 C1407,281 1336,294 1300,305 C1264,316 1233,330 1200,345 C1167,360 1133,378 1100,395 C1067,412 1028,434 1000,450 C972,466 942,480 930,488 C918,496 920,497 925,500 C930,503 939,508 960,507 C981,506 1022,499 1050,495 C1078,491 1105,488 1130,485 C1155,482 1178,486 1200,478 C1222,470 1268,436 1265,435 C1262,434 1202,460 1180,470 C1158,480 1120,492 1130,495 C1140,498 1232,488 1240,490 C1248,492 1173,505 1175,505 C1177,505 1242,488 1250,490 C1258,492 1213,516 1220,518 C1227,520 1260,508 1290,503 C1320,498 1362,494 1400,490 C1438,486 1496,483 1515,482" style="--d:0.889s;--t:0.911s;--e:cubic-bezier(.3,.3,.6,1)"/><path class="sm" pathLength="1" d="M1865,425 C1858,422 1852,400 1825,407 C1798,414 1732,446 1700,465 C1668,484 1648,502 1630,520 C1612,538 1595,557 1590,570 C1585,583 1592,591 1600,597 C1608,603 1616,610 1640,607 C1664,604 1712,593 1745,578 C1778,563 1808,538 1840,515 C1872,492 1912,462 1940,440 C1968,418 1997,396 2010,380 C2023,364 2032,342 2020,345 C2008,348 1965,382 1940,400 C1915,418 1893,432 1870,450 C1847,468 1818,488 1800,510 C1782,532 1768,564 1760,580 C1752,596 1747,600 1750,605 C1753,610 1758,619 1780,610 C1802,601 1850,570 1880,550 C1910,530 1937,508 1960,490 C1983,472 2003,457 2020,440 C2037,423 2048,405 2060,390 C2072,375 2100,345 2095,350 C2090,355 2048,395 2030,420 C2012,445 1999,479 1990,500 C1981,521 1970,546 1975,548 C1980,550 2002,526 2020,510 C2038,494 2073,454 2080,452 C2087,450 2065,485 2060,500 C2055,515 2048,540 2052,542 C2056,544 2074,520 2085,510 C2096,500 2112,481 2115,483 C2118,485 2086,518 2100,520 C2114,522 2163,503 2200,495 C2237,487 2270,478 2320,472 C2370,466 2437,462 2500,460 C2563,458 2642,457 2700,458 C2758,459 2821,466 2845,467" style="--d:0.75s;--t:1.95s"/></g></mask></defs><image href="assets/signed_name.svg" width="2911" height="825" filter="url(#sig-gold)" mask="url(#sig-m)"/></svg>
       <p class="role">Director of Software Engineering <span>Fidelity Investments</span></p>
       <div class="now-l"><i></i>Now · 2024 to today</div>
       <p class="now-p">I lead two teams in fixed income:</p>
@@ -248,7 +250,6 @@ footer p{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase
     </div>
     <div class="me"><div class="photo"><img src="assets/headshot.jpg" alt="David Allen" width="640" height="746"></div></div>
   </div>
-  <div class="strip wrap"><span>&gt; DRA-HOME-0001 &middot; davidrallen.com &middot; all systems nominal</span><a class="btn hot" href="map/">Tactical plot</a></div>
 </header>
 
 <main>
@@ -317,7 +318,7 @@ footer p{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase
     <ol class="tl" role="list">
       <li class="beat rv"><div class="yr">1990s</div><div class="card"><h3>Terminal Tetris</h3><p>Poking around the command line of my mom's Brother word processor, I found Tetris. I've been typing commands just to see what happens ever since.</p></div></li>
       <li class="beat rv"><div class="yr">2004</div><div class="card"><h3>My first website</h3><p>At fourteen I had strong opinions about a James Bond game and a freewebs.com account. The site was very red, but it was out there, and that turned out to be the part that mattered.</p></div></li>
-      <li class="beat rv"><div class="yr">2006</div><div class="card"><h3>Hello, world</h3><p>Visual Basic class by day, and hours programming games at night after dishwashing shifts. Coming back as the TA and helping classmates through it prepared me to teach a coding bootcamp years later.</p></div></li>
+      <li class="beat rv"><div class="yr">2006</div><div class="card"><h3>Hello, world</h3><p>Visual Basic class by day, and hours programming games at night after dishwashing shifts. Coming back as the teacher's assistant and helping classmates through it prepared me to teach a coding bootcamp 13 years later.</p></div></li>
       <li class="beat rv"><div class="yr">2008</div><div class="card"><h3>Databases and business</h3><p>I started college studying game development, then switched majors for a path I could build a career on. It introduced me to databases and the business side of technology, and I've leaned on both ever since.</p></div></li>
       <li class="beat rv"><div class="yr">2012</div><div class="card"><h3>Back to code</h3><p>My last year at Plymouth State brought four new languages and Vim on purpose. My senior thesis was the first thing I built for real people, and the campus actually used it.</p></div></li>
     </ol>
@@ -363,37 +364,195 @@ footer p{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase
 
 <script>
 (function () {
-  // Stars: one element, many box-shadows.
-  const hero = document.querySelector('.hero');
-  const sky = (n, seed) => {
-    let s = seed;
-    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    const w = Math.max(hero.clientWidth, 320), h = hero.clientHeight * 0.62;
-    const out = [];
-    for (let i = 0; i < n; i++) {
-      const size = rnd() < 0.12 ? 1.5 : rnd() < 0.5 ? 1 : 0.5;
-      out.push(`${Math.round(rnd() * w)}px ${Math.round(rnd() * h)}px 0 ${size}px rgba(231,232,255,${(0.35 + rnd() * 0.65).toFixed(2)})`);
-    }
-    return out.join(',');
-  };
-  const stars = () => {
-    hero.querySelector('.stars').style.boxShadow = sky(60, 7);
-  };
-  stars();
-  let w = window.innerWidth;
-  window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; stars(); } });
-
-  // Side nav: mark the last section whose top has passed the upper third of the window.
+  // The tactical plot as the page's background: a tilted plane that turns slowly, with the page's
+  // sections as contacts. The ship burns to the contact for the section being read, and the side nav's
+  // current entry is tied to that contact by a leader line. One 2D canvas, a few hundred strokes a frame.
+  const cv = document.querySelector('.nav-bg');
+  const ctx = cv.getContext('2d');
+  const still = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   const links = [...document.querySelectorAll('.snav a')];
-  const marks = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const BLUE = '#9AD0EA', LINE = '#2F5F80', DIM = '#4F7A99', GREY = '#8A9AA8', GOLD = '#D4922C', GRID = '#17324A', FAINT = '#1F4260';
+  const R = 340, TILT = 0.5;
+  let cw = 0, ch = 0, dpr = 1, K = 1, dense = false, th = 0.6, last = 0, fade = null, edge = null, glow = 1, cur = 0, tie = null, pr = 0;
+  const C = { x: 0, y: 0 };
+  const P = (x, y, z) => { const c = Math.cos(th), s = Math.sin(th); return [C.x + (x * c - y * s) * K, C.y + (x * s + y * c) * K * TILT - z * K]; };
+  const node = (code, name, kind, px, py, pz) => ({ code, name, kind, px, py, pz });
+  const jobs = [node('STN-01', '', 'job', -270, -110, 30), node('STN-02', '', 'job', -180, -225, -20), node('STN-03', '', 'job', -30, -280, 40), node('STN-04', '', 'job', 130, -250, 10), node('STN-05', 'RESUME', 'job', 265, -165, -30)];
+  const home = node('HOME', '', 'home', 0, 0, 0), deckard = node('DCK-01', 'DECKARD', 'project', 225, 60, 90), esper = node('ESP-01', 'ESPER THEMES', 'project', 70, 215, -40), flight = node('LOG-01', 'FLIGHT LOG', 'log', -235, 175, 60);
+  const nodes = jobs.concat([home, deckard, esper, flight]);
+  // one contact per side nav entry, in the nav's order
+  const stops = { top: home, deckard, esper, journey: flight, resume: jobs[4] };
+  const marks = links.map((a) => stops[a.getAttribute('href').slice(1)] || home);
+  // The ship is simulated as it is on the tactical plot: a position and a velocity, a drive of fixed acceleration, and a
+  // guidance law that aims for the velocity it can still kill before the target, so it brakes when it must and curves
+  // when it is diverted. It keeps its momentum when the section changes mid-flight.
+  const ACC = 80;
+  const ship = { p: { x: 0, y: 0, z: 0 }, v: { x: 0, y: 0, z: 0 }, target: home, burn: false, hdg: null, a: 0, thrust: 0, fade: 0, path: [], tick: 0 };
+  const guide = (p, v, tgt) => {
+    const dx = tgt.px - p.x, dy = tgt.py - p.y, dz = tgt.pz - p.z, dist = Math.hypot(dx, dy, dz);
+    if (dist < 3 && Math.hypot(v.x, v.y, v.z) < 18) return null;
+    const vmax = Math.sqrt(2 * ACC * dist) * 0.92, k = dist > 0 ? vmax / dist : 0;
+    const ex = dx * k - v.x, ey = dy * k - v.y, ez = dz * k - v.z, el = Math.hypot(ex, ey, ez);
+    // a dead band: close to the velocity it wants, it coasts rather than chattering the drive
+    if (el < 14) return { x: 0, y: 0, z: 0, on: false };
+    return { x: ex / el, y: ey / el, z: ez / el, on: true };
+  };
+  const stepNav = (p, v, tgt, dt) => { const g = guide(p, v, tgt); if (!g) return null; if (g.on) { v.x += g.x * ACC * dt; v.y += g.y * ACC * dt; v.z += g.z * ACC * dt; } p.x += v.x * dt; p.y += v.y * dt; p.z += v.z * dt; return g; };
+  // run the guidance ahead to draw the plan
+  const predict = () => {
+    const p = Object.assign({}, ship.p), v = Object.assign({}, ship.v), pts = [];
+    for (let i = 0; i < 900; i++) { if (!stepNav(p, v, ship.target, 0.02)) break; if (i % 2 === 0) pts.push({ x: p.x, y: p.y, z: p.z }); }
+    ship.path = pts;
+  };
+  // the plot's pinnace: a lean dart with a big bell and two tail fins
+  const pinnace = (thrust, t) => {
+    if (thrust > 0) {
+      const fl = (7 + 4 * Math.sin(t * 0.7)) * thrust;
+      ctx.fillStyle = 'rgba(212,146,44,.4)'; ctx.beginPath(); ctx.moveTo(-11, -3.2); ctx.lineTo(-11 - fl * 1.6, 0); ctx.lineTo(-11, 3.2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#FFE2A8'; ctx.beginPath(); ctx.moveTo(-11, -1.6); ctx.lineTo(-11 - fl, 0); ctx.lineTo(-11, 1.6); ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = GOLD; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-8, -3.5); ctx.lineTo(-5, -7); ctx.moveTo(-8, 3.5); ctx.lineTo(-5, 7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(0, -2.2); ctx.lineTo(-8, -3.8); ctx.lineTo(-10.5, -2.6); ctx.lineTo(-10.5, 2.6); ctx.lineTo(-8, 3.8); ctx.lineTo(0, 2.2); ctx.closePath(); ctx.fillStyle = '#0A0D14'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = GOLD; ctx.fillRect(-12.5, -2, 2.4, 4);
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(9, 0); ctx.lineTo(5, -1); ctx.lineTo(5, 1); ctx.closePath(); ctx.fill();
+  };
+  const measure = () => { const a = links[cur]; if (!a || dense) { tie = null; return; } const r = a.getBoundingClientRect(); tie = { x: (window.matchMedia('(min-width:1400px)').matches ? r.left : r.right - 34) - 10, y: r.top + r.height / 2 }; };
+  const steer = (i) => {
+    cur = i; measure();
+    const n = marks[i]; if (n === ship.target) return;
+    ship.target = n;
+    if (still) { ship.p = { x: n.px, y: n.py, z: n.pz }; ship.v = { x: 0, y: 0, z: 0 }; ship.burn = false; draw(0, 0); }
+    else { ship.burn = true; predict(); }
+  };
+
+  const resize = () => {
+    cw = cv.clientWidth; ch = cv.clientHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    const r = document.querySelector('.photo').getBoundingClientRect();
+    dense = !r.width; pr = 0;
+    if (dense) { C.x = cw * 0.82; C.y = ch * 0.13; K = Math.min(cw * 0.8, ch * 0.42) / R; }
+    else { C.x = r.left + r.width / 2; C.y = r.top + window.scrollY + r.height / 2; pr = r.width / 2; K = Math.min(cw * 0.34, ch * 0.56) / R; }
+    // the plot thins out under the text: leftwards on a wide screen, downwards on a phone
+    fade = dense ? ctx.createLinearGradient(0, ch * 0.17, 0, ch * 0.6) : ctx.createLinearGradient(0, 0, C.x - 60, 0);
+    fade.addColorStop(0, dense ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,.82)'); fade.addColorStop(1, dense ? 'rgba(0,0,0,.8)' : 'rgba(0,0,0,0)');
+    // and under the side nav
+    edge = ctx.createLinearGradient(cw - 170, 0, cw - 20, 0); edge.addColorStop(0, 'rgba(0,0,0,0)'); edge.addColorStop(1, 'rgba(0,0,0,.85)');
+    measure();
+  };
+  const mono = (sz, w) => (w || '500') + ' ' + sz + 'px "IBM Plex Mono", monospace';
+  const wide = (txt, x, y, align) => { ctx.textAlign = align || 'left'; if ('letterSpacing' in ctx) ctx.letterSpacing = '0.14em'; ctx.fillText(txt, x, y); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'; };
+  const ring = (r) => { ctx.beginPath(); for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2; const [x, y] = P(Math.cos(a) * r, Math.sin(a) * r, 0); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.closePath(); };
+  const seg = (a, b) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); };
+  const hex = (x, y, r) => { ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; if (i) ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); else ctx.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } ctx.closePath(); };
+  const curve = (pts) => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length - 1; i++) ctx.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]); ctx.stroke(); };
+
+  function draw(dt, now) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cw, ch); ctx.lineWidth = 1;
+    // everything but the lock dims once the hero has scrolled away
+    const hot = Math.max(glow, 0.8);
+    ctx.globalAlpha = glow;
+    // dash-dot crosshair through HOME
+    ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.setLineDash([9, 4, 2, 4]); seg([0, C.y], [cw, C.y]); seg([C.x, 0], [C.x, ch]); ctx.setLineDash([]);
+    // the plane: grid clipped to the outer ring, range rings, bearing ticks
+    ctx.save(); ring(R); ctx.clip(); ctx.strokeStyle = GRID;
+    for (let g = -360; g <= 360; g += dense ? 90 : 60) { seg(P(g, -360, 0), P(g, 360, 0)); seg(P(-360, g, 0), P(360, g, 0)); }
+    ctx.restore();
+    ctx.font = mono(8);
+    [100, 200, 300].forEach((r, i) => { ctx.strokeStyle = i === 2 ? LINE : FAINT; ctx.setLineDash(i === 2 ? [] : [2, 5]); ring(r); ctx.stroke(); ctx.setLineDash([]); if (!dense || i === 2) { const [lx, ly] = P(r * 0.72 * Math.cos(0.8 - th), r * 0.72 * Math.sin(0.8 - th), 0); ctx.fillStyle = DIM; wide((r / 200).toFixed(1) + ' AU', lx, ly + 10); } });
+    for (let d = 0; d < 360; d += 10) { const a = d * Math.PI / 180, big = d % 90 === 0, o = R + (big ? 14 : 7); ctx.strokeStyle = big ? BLUE : LINE; seg(P(Math.cos(a) * R, Math.sin(a) * R, 0), P(Math.cos(a) * o, Math.sin(a) * o, 0)); if (big && !dense) { const [tx, ty] = P(Math.cos(a) * (R + 30), Math.sin(a) * (R + 30), 0); ctx.fillStyle = DIM; wide(String((360 - d) % 360).padStart(3, '0'), tx, ty + 3, 'center'); } }
+    if (!dense) [[-200, 100], [180, -120], [60, 260]].forEach(([gx, gy]) => { const [x, y] = P(gx, gy, 0); ctx.fillStyle = '#4A9AD0'; ctx.fillRect(x - 1.5, y - 1.5, 3, 3); ctx.fillStyle = DIM; ctx.font = mono(7); ctx.textAlign = 'left'; ctx.fillText(String(gx + 500).padStart(4, '0') + ' ' + String(gy + 500).padStart(4, '0'), x + 6, y - 4); });
+    nodes.forEach((n) => { [n.x, n.y] = P(n.px, n.py, n.pz); [n.fx, n.fy] = P(n.px, n.py, 0); });
+    // the flight log's dotted trail into the transit lane, the lane through the stations, and the link between what I made
+    ctx.strokeStyle = 'rgba(138,154,168,.4)'; ctx.setLineDash([1, 4]); seg([flight.fx, flight.fy], [jobs[0].fx, jobs[0].fy]); ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(138,154,168,.6)'; curve(jobs.map((n) => [n.fx, n.fy]));
+    ctx.strokeStyle = 'rgba(47,95,128,.55)'; seg([deckard.fx, deckard.fy], [esper.fx, esper.fy]);
+
+    // the ship under way: integrate the guidance and swing the hull round to the thrust
+    const lock = ship.target; ship.tick++;
+    if (ship.burn) {
+      let g = null; for (let i = 0; i < 3; i++) { g = stepNav(ship.p, ship.v, lock, dt / 3); if (!g) break; }
+      if (!g) { ship.p = { x: lock.px, y: lock.py, z: lock.pz }; ship.v = { x: 0, y: 0, z: 0 }; ship.burn = false; ship.thrust = 0; ship.hdg = null; ship.path = []; }
+      else {
+        if ((ship.tick & 3) === 0) predict();
+        const sp = Math.hypot(ship.v.x, ship.v.y, ship.v.z) || 1, ux = g.on ? g.x : ship.v.x / sp, uy = g.on ? g.y : ship.v.y / sp, uz = g.on ? g.z : ship.v.z / sp;
+        // the drive points along the thrust; the hull swings round to it at a finite rate, which is the flip
+        const [hx, hy] = P(ship.p.x, ship.p.y, ship.p.z), [ax, ay] = P(ship.p.x + ux * 8, ship.p.y + uy * 8, ship.p.z + uz * 8);
+        const want = Math.atan2(ay - hy, ax - hx); if (ship.hdg === null) ship.hdg = want;
+        let d = want - ship.hdg; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
+        if (!g.on) d = 0; // coasting: hold the heading
+        ship.hdg += Math.min(Math.abs(d), 7 * dt) * Math.sign(d);
+        ship.a = ship.hdg; ship.thrust = g.on && Math.abs(d) <= 0.4 ? 1 : g.on ? 0.25 : 0;
+      }
+    }
+    const moving = ship.burn, [sx, sy] = P(ship.p.x, ship.p.y, ship.p.z);
+
+    // bodies: foot, stalk, marker, labels; nearest drawn last
+    nodes.slice().sort((p, q) => p.fy - q.fy).forEach((n) => {
+      const on = n === lock;
+      ctx.globalAlpha = on ? hot : glow;
+      if (n !== home) { ctx.strokeStyle = ctx.fillStyle = on ? GOLD : LINE; seg([n.fx, n.fy], [n.x, n.y]); ctx.beginPath(); ctx.ellipse(n.fx, n.fy, 2.5, 2.5 * TILT, 0, 0, Math.PI * 2); ctx.fill(); }
+      if (n.kind === 'job' || n.kind === 'project') {
+        hex(n.x, n.y, 7); ctx.fillStyle = '#04060B'; ctx.fill(); ctx.strokeStyle = on ? GOLD : n.kind === 'job' ? GREY : BLUE; ctx.lineWidth = on ? 1.5 : 1; ctx.stroke(); ctx.lineWidth = 1;
+        ctx.fillStyle = n.kind === 'job' ? GREY : BLUE; ctx.beginPath(); ctx.arc(n.x, n.y, 2.2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        // the flight log and HOME are rings, not hexes
+        ctx.strokeStyle = on ? GOLD : n === home ? BLUE : GREY; ctx.lineWidth = on ? 1.5 : 1; ctx.beginPath(); ctx.arc(n.x, n.y, n === home ? 7 : 5, 0, Math.PI * 2); ctx.stroke(); ctx.lineWidth = 1;
+        ctx.fillStyle = on ? GOLD : n === home ? BLUE : GREY; ctx.beginPath(); ctx.arc(n.x, n.y, 1.6, 0, Math.PI * 2); ctx.fill();
+      }
+      const lx = n.x + 12;
+      if (on && !(n === home && pr)) { ctx.font = mono(9, '600'); const w = ctx.measureText(n.code).width + 12; ctx.fillStyle = GOLD; ctx.fillRect(lx, n.y - 19, w, 13); ctx.fillStyle = '#04060B'; ctx.textAlign = 'left'; ctx.fillText(n.code, lx + 6, n.y - 9); }
+      else if (!dense) { ctx.font = mono(8); ctx.fillStyle = DIM; wide(n.code, lx, n.y - 8); }
+      if (n.name && (!dense || on)) { ctx.font = mono(9); ctx.fillStyle = on ? '#fff' : n.kind === 'project' ? BLUE : GREY; wide(n.name, lx, n.y + 5); }
+    });
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = fade; ctx.fillRect(0, 0, cw, ch); if (!dense) { ctx.fillStyle = edge; ctx.fillRect(cw - 170, 0, 170, ch); } ctx.globalCompositeOperation = 'source-over';
+
+    // over the fades: the plan, the lock brackets, the ship, and the leader out to the side nav
+    ctx.globalAlpha = hot;
+    if (moving) { ctx.strokeStyle = 'rgba(212,146,44,.67)'; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.moveTo(sx, sy); ship.path.forEach((q) => { const [x, y] = P(q.x, q.y, q.z); ctx.lineTo(x, y); }); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.strokeStyle = GOLD; ctx.lineWidth = 1.2;
+    // HOME's lock goes round the headshot and follows it up the page
+    const big = lock === home && pr > 0, kx0 = lock.x, ky0 = big ? lock.y - window.scrollY : lock.y, ks = big ? pr + 34 : 14, ka = big ? 16 : 6;
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([qx, qy]) => { ctx.beginPath(); ctx.moveTo(kx0 + qx * ks, ky0 + qy * (ks - ka)); ctx.lineTo(kx0 + qx * ks, ky0 + qy * ks); ctx.lineTo(kx0 + qx * (ks - ka), ky0 + qy * ks); ctx.stroke(); });
+    ctx.lineWidth = 1;
+    if (tie) {
+      // out of the nav entry, a short run level with it, then straight to the nearest corner of the lock
+      const kx = tie.x - 26, bx = kx0 + (kx > kx0 ? ks : -ks), by = big ? Math.min(ky0 + ks, Math.max(ky0 - ks, tie.y)) : ky0 + (tie.y > ky0 ? ks : -ks);
+      ctx.globalAlpha = hot * 0.6; ctx.strokeStyle = GOLD; ctx.beginPath(); ctx.moveTo(tie.x, tie.y); ctx.lineTo(kx, tie.y); ctx.lineTo(bx, by); ctx.stroke();
+      ctx.globalAlpha = hot; ctx.fillStyle = GOLD; ctx.fillRect(tie.x - 1.5, tie.y - 1.5, 3, 3);
+    }
+    // the ship, on top of everything, only while it is under way; it fades out on arrival
+    if (moving) ship.fade = 1; else if (ship.fade > 0) ship.fade = Math.max(0, ship.fade - 0.08);
+    if (ship.fade > 0) { ctx.save(); ctx.globalAlpha = hot * ship.fade; ctx.translate(sx, sy); ctx.rotate(ship.a); ctx.scale(0.9, 0.9); pinnace(moving ? ship.thrust : 0, ship.tick); ctx.restore(); }
+    ctx.globalAlpha = 1;
+
+  }
+  const frame = (now) => {
+    const dt = Math.min(0.05, last ? (now - last) / 1000 : 0); last = now;
+    th += dt * 0.066;
+    draw(dt, now);
+    requestAnimationFrame(frame);
+  };
+  resize();
+  if (still) { draw(0, 0); if (document.fonts) document.fonts.ready.then(() => draw(0, 0)); } else requestAnimationFrame(frame);
+  let w = window.innerWidth;
+  window.addEventListener('resize', () => { if (window.innerWidth !== w || cv.clientHeight !== ch) { w = window.innerWidth; resize(); if (still) draw(0, 0); } });
+
+  // Side nav: mark the last section whose top has passed the upper third of the window, and point the plot at it.
+  const secs = links.map((a) => document.querySelector(a.getAttribute('href')));
   const spy = () => {
     const line = window.innerHeight * 0.35;
-    let cur = 0;
-    marks.forEach((m, i) => { if (m.getBoundingClientRect().top <= line) cur = i; });
+    let at = 0;
+    secs.forEach((m, i) => { if (m.getBoundingClientRect().top <= line) at = i; });
     links.forEach((a, i) => {
-      a.classList.toggle('on', i === cur);
-      if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      a.classList.toggle('on', i === at);
+      if (i === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
+    const g = Math.max(0.5, (dense ? 0.6 : 1) - 0.5 * window.scrollY / (window.innerHeight * 0.7));
+    const redraw = still && g !== glow;
+    glow = g;
+    if (at !== cur || !tie) steer(at);
+    if (redraw) draw(0, 0);
   };
   spy();
   window.addEventListener('scroll', spy, { passive: true });
