@@ -5,607 +5,153 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Allen · Director of Software Engineering</title>
 <meta name="description" content="David Allen, Director of Software Engineering at Fidelity Investments. Maker of Deckard and Esper Themes for VS Code.">
-<meta name="theme-color" content="#04060B">
+<meta name="theme-color" content="#191522">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* The palette is the tactical plot's, as Esper Themes' Razorback carries it: console-blue rules on blue-black,
-   and one gold that only marks the lock. Gargantua's gold is Cooper's. */
+/* A signed portrait. The hero is the headshot's own studio backdrop carried out to the edges of the page, signed in
+   white. The photo is never dimmed: its backdrop, and only that, is tinted to match the page (the original is headshot.jpg), so
+   there is no edge, and the light falls off from there into the dark page underneath. */
 :root{
-  --night:#04060B;--bg:#04060B;--panel:#070B12;--raised:#0D1420;--line:#1D3A52;--rule:#2F5F80;
-  --tx:#D9E0E4;--mu:#9FB3C6;--dim:#6F93AE;
-  --blue:#9AD0EA;--gold:#D4922C;--course:#5AA9DE;--ok:#7ED37A;
-  --head:'Chakra Petch',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--body:Inter,system-ui,sans-serif;
-  --wrap:1120px;
-  /* A bracket in each corner of a panel, as on the plot's data blocks. */
-  --corners:linear-gradient(var(--blue),var(--blue)) 0 0/12px 1.5px no-repeat,linear-gradient(var(--blue),var(--blue)) 0 0/1.5px 12px no-repeat,linear-gradient(var(--blue),var(--blue)) 100% 0/12px 1.5px no-repeat,linear-gradient(var(--blue),var(--blue)) 100% 0/1.5px 12px no-repeat,linear-gradient(var(--blue),var(--blue)) 0 100%/12px 1.5px no-repeat,linear-gradient(var(--blue),var(--blue)) 0 100%/1.5px 12px no-repeat,linear-gradient(var(--blue),var(--blue)) 100% 100%/12px 1.5px no-repeat,linear-gradient(var(--blue),var(--blue)) 100% 100%/1.5px 12px no-repeat;
-  --corners-hot:linear-gradient(var(--gold),var(--gold)) 0 0/12px 1.5px no-repeat,linear-gradient(var(--gold),var(--gold)) 0 0/1.5px 12px no-repeat,linear-gradient(var(--gold),var(--gold)) 100% 0/12px 1.5px no-repeat,linear-gradient(var(--gold),var(--gold)) 100% 0/1.5px 12px no-repeat,linear-gradient(var(--gold),var(--gold)) 0 100%/12px 1.5px no-repeat,linear-gradient(var(--gold),var(--gold)) 0 100%/1.5px 12px no-repeat,linear-gradient(var(--gold),var(--gold)) 100% 100%/12px 1.5px no-repeat,linear-gradient(var(--gold),var(--gold)) 100% 100%/1.5px 12px no-repeat;
+  --slate:#2A2435;--deep:#191522;--backdrop:#3E374A;--soft:#E3E7E6;
+  --paper:#17131F;--ink:#F0EFF4;--mu:#D8D5DF;--gold:#F3C46E;
+  --font:"Hanken Grotesk",system-ui,sans-serif;
+  color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:28px}
-body{margin:0;background-color:var(--bg);color:var(--tx);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{position:relative;margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--font);-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h2{font-size:27px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
 a{color:inherit}
-h1,h2,h3,p,ul,ol{margin:0;padding:0}
-ul,ol{list-style:none}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
 
-/* ---------- floating side nav ---------- */
-.snav{position:fixed;right:22px;top:50%;z-index:20;transform:translateY(-50%)}
-.snav ul{display:grid;gap:2px}
-.snav a{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:7px 0;text-decoration:none;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);transition:color .15s}
-.snav a span{opacity:0;transform:translateX(6px);padding:3px 8px;background:rgba(4,6,11,.9);border:1px solid var(--line);transition:opacity .15s,transform .15s;pointer-events:none}
-.snav a::after{content:"";flex:0 0 auto;width:14px;height:2px;background:var(--line);transition:width .2s,background .2s}
-.snav a:hover,.snav a:focus-visible{color:var(--tx)}
-.snav a:hover span,.snav a:focus-visible span,.snav:hover a span{opacity:1;transform:none}
-.snav a:hover::after{background:var(--blue)}
-.snav a.on{color:var(--gold)}
-.snav a.on::after{width:28px;background:var(--gold)}
-@media (min-width:1400px){.snav a span{opacity:1;transform:none;padding:0;background:none;border:0}}
+/* ---------- links: the underline is a pen stroke, drawn left to right in gold on hover ---------- */
+.links{display:flex;flex-wrap:wrap;gap:12px 32px}
+.links a{padding:4px 0 6px;font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;transition:color .2s}
+.links a:hover,.links a:focus-visible{color:var(--gold)}
+.links a:hover{animation:under .45s cubic-bezier(.3,.1,.3,1)}
+@keyframes under{from{background-size:0 1.5px}to{background-size:100% 1.5px}}
 
-/* ---------- buttons ---------- */
-.btn{position:relative;display:inline-block;padding:10px 18px 10px 19px;font:500 11.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid var(--rule);color:var(--blue);background:#0C1826;box-shadow:inset 3px 0 0 var(--blue);transition:background .15s,color .15s,border-color .15s}
-.btn:hover{background:var(--blue);border-color:var(--blue);color:var(--night);box-shadow:inset 3px 0 0 var(--night)}
-.btn.hot{border-color:#8A5A12;color:var(--gold);background:#1A1206;box-shadow:inset 3px 0 0 var(--gold)}
-.btn.hot:hover{background:var(--gold);border-color:var(--gold);color:var(--night);box-shadow:inset 3px 0 0 var(--night)}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-
-/* ---------- hero: what I'm doing now ---------- */
-.hero{position:relative;min-height:max(100svh,640px);display:flex;flex-direction:column;overflow:hidden}
-/* The tactical plot, drawn behind the whole page. */
-.nav-bg{position:fixed;left:0;top:0;z-index:-1;width:100%;height:100vh;height:100lvh;pointer-events:none}
-.hero-in{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center;width:100%;padding-top:56px;padding-bottom:36px}
-.sig{width:min(540px,100%);height:auto;overflow:visible;margin-left:-6px}
-.sig path{fill:none;stroke-width:46;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation:ink var(--d) var(--e,cubic-bezier(.3,.1,.6,1)) var(--t) forwards}
+/* ---------- the portrait ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse 72% 105% at 70% 44%,var(--backdrop) 34%,var(--slate) 62%,var(--deep) 100%)}
+.hero .wrap{position:relative;display:flex;align-items:center;min-height:min(100svh + 60px,940px);padding-top:56px;padding-bottom:210px}
+/* the backdrop dissolves into the page: the page's own colour, eased in over the foot of the hero */
+.hero::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:250px;background:var(--paper);pointer-events:none;
+  --f:linear-gradient(transparent,rgba(0,0,0,.05) 15%,rgba(0,0,0,.19) 32%,rgba(0,0,0,.5) 55%,rgba(0,0,0,.81) 76%,rgba(0,0,0,.95) 90%,#000);-webkit-mask:var(--f);mask:var(--f)}
+.say{width:min(600px,54%)}
+.say > *{position:relative;z-index:2}
+/* two layers in the same frame: the name in front of the portrait, the line that runs on from it behind */
+.say > .name{position:static}
+.name{display:grid;width:calc(100% + 36px);margin-left:-8px}
+.sig{grid-area:1/1;position:relative;z-index:2;width:100%;max-width:none;height:auto;overflow:visible}
+.sig.back{z-index:0}
+.sig .sm{fill:none;stroke-width:46;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation:ink var(--d) var(--e,cubic-bezier(.3,.1,.6,1)) var(--t) forwards}
+/* the last stroke does not stop at the end of the name: it runs on, behind the portrait */
+.sig .run{fill:none;stroke:#fff;stroke-width:46;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation:ink 2.2s cubic-bezier(.2,.4,.4,1) 2.48s forwards}
 @keyframes ink{0%{opacity:1;stroke-dashoffset:1}100%{opacity:1;stroke-dashoffset:0}}
-.role{margin-top:10px;font:600 clamp(21px,2.7vw,30px)/1.2 var(--head);letter-spacing:.02em;color:#fff}
-.role span{display:block;margin-top:6px;font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
-.now-l{display:flex;align-items:center;gap:10px;margin-top:30px;font:500 11.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ok)}
-.now-l i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
-.now-p{margin-top:8px;max-width:620px;font-size:18px;color:var(--tx)}
-.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;max-width:680px}
-.team{padding:16px 18px;border:1px solid var(--line);background:var(--corners),var(--panel)}
-.team b{display:block;font:600 16px/1.3 var(--head);letter-spacing:.02em;color:#fff}
-.team p{margin-top:6px;font-size:14.5px;line-height:1.5;color:var(--mu)}
-.hero .btns{margin-top:24px}
-/* The headshot is the plot's HOME body: a disc at the centre of the rings, inside a bearing ring that turns.
-   The canvas puts the lock brackets round it. */
-.me{--p:232px;position:relative;justify-self:end;width:300px;display:grid;justify-items:center}
-.photo{position:relative;width:var(--p);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--panel);border:1px solid var(--blue);box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--rule),0 0 44px rgba(154,208,234,.14)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.12) brightness(.95)}
-.photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(170deg,rgba(154,208,234,.55),rgba(47,95,128,.5));mix-blend-mode:color;opacity:.55}
-.photo::after{content:"";position:absolute;inset:0;z-index:2;border-radius:50%;background:radial-gradient(closest-side,transparent 68%,rgba(4,6,11,.6) 100%),repeating-linear-gradient(0deg,rgba(4,6,11,.22) 0 1px,transparent 1px 3px)}
-.me::before{content:"";position:absolute;left:50%;top:calc(var(--p)/2 + 1px);width:calc(var(--p) + 52px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(var(--blue) 0 .5deg,transparent .5deg 30deg),repeating-conic-gradient(var(--rule) 0 .5deg,transparent .5deg 5deg);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));translate:-50% -50%;animation:turn 240s linear infinite;pointer-events:none}
-@keyframes turn{to{rotate:-360deg}}
-.me::after{content:"HOME \00B7  DRA-0001 \00B7  ON STATION";display:block;margin-top:52px;font:500 10px var(--mono);letter-spacing:.2em;color:var(--dim);white-space:nowrap}
+.role{margin-top:32px;font-size:32px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+/* Fidelity's green (#368727) in the same hue, lightened until it reads on the slate */
+.role span{display:block;font-weight:500;color:#8EE87D}
+/* the two teams stand side by side, their names in the bright gold of the Cooper theme */
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;margin-top:30px}
+.teams h2{font-size:clamp(21px,2.28vw,25px);line-height:1.2;text-wrap:balance;color:var(--gold)}
+.teams p{margin-top:8px;font-size:16px;line-height:1.5;color:var(--soft)}
+.hero .links{margin-top:32px}
+.me{position:absolute;z-index:1;right:24px;bottom:max(124px,124px + (690px - 60vw)*.6);height:min(78svh,690px,60vw);aspect-ratio:640/746;
+  /* a studio vignette: the backdrop and the shoulders fall away, the face and beard stay whole */
+  --v:radial-gradient(ellipse 50% 75% at 49% 45%,#000 74%,transparent 100%),linear-gradient(transparent,#000 5%,#000 91%,transparent);
+  -webkit-mask:var(--v);-webkit-mask-composite:source-in;mask:var(--v);mask-composite:intersect}
+.me img{width:100%;height:100%;object-fit:cover}
 
-/* ---------- sections ---------- */
-section{position:relative;padding:92px 0}
-.sec-h{position:relative;margin-bottom:40px;padding-top:20px;border-top:1px solid var(--rule)}
-.sec-h::before{content:"";position:absolute;left:0;top:-2px;width:28px;height:3px;background:var(--blue)}
-.eyebrow{font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
-.sec-h h2{margin-top:8px;font:600 clamp(26px,3.4vw,34px)/1.15 var(--head);letter-spacing:.02em;color:#fff}
-.lede{margin-top:18px;max-width:640px;font-size:18px;color:var(--mu)}
-.card{border:1px solid var(--line);background:var(--corners),rgba(7,11,18,.45);transition:border-color .3s}
-/* the card whose contact the ship is locked on */
-.lock .card{border-color:#8A5A12;background:var(--corners-hot),rgba(7,11,18,.45)}
-.yr small{display:block;margin-top:5px;font:500 9.5px var(--mono);letter-spacing:.16em;color:var(--dim);transition:color .3s}
-.lock .yr small{color:var(--gold)}
-.tm{transition:color .3s}
-.tm.on{color:var(--gold)}
-.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.3,.7,.2,1);transition-delay:calc(var(--k,0)*70ms)}
-.js .rv.in{opacity:1;transform:none}
+/* ---------- the basics ---------- */
+main.wrap{padding-top:48px;padding-bottom:120px}
+.about{padding:34px 0 72px;font-size:21px;line-height:1.6}
+.about p{max-width:1000px;color:var(--mu)}
+.about p + p{margin-top:16px}
+.made{--logo:150px;display:grid;grid-template-columns:1fr 1fr;gap:48px 56px;padding-top:34px}
+.made>div{display:grid;grid-template-columns:calc(var(--logo)*.91) minmax(0,1fr);gap:32px;align-items:center}
+/* the margins take up the blank space inside each file, so the drawings line up with the page and with each other */
+.made img{display:block;width:auto;max-width:none;height:var(--logo);margin-left:calc(var(--logo)*-.111)}
+.made .esper{height:calc(var(--logo)*1.093);margin:calc(var(--logo)*-.093) 0 0 calc(var(--logo)*-.03)}
+.made p{max-width:44ch;margin:0 0 14px;color:var(--mu)}
 
-/* ---------- projects ---------- */
-.proj{--c:var(--blue);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:44px;align-items:center;scroll-margin-top:40px}
-.proj + .proj{margin-top:92px}
-.proj.flip{--c:var(--blue);grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
-.proj.flip .p-txt{order:2}
-.p-logo{height:120px;width:auto;margin-bottom:20px}
-#deckard .p-logo{filter:brightness(1.55) saturate(1.1)}
-.kind{font:500 12px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--c)}
-.proj h3{margin-top:6px;font:600 clamp(28px,3.6vw,38px)/1.1 var(--head);letter-spacing:.02em;color:#fff}
-.p-line{margin-top:14px;font-size:18px;line-height:1.5;color:var(--tx)}
-.p-more{margin-top:12px;color:var(--mu)}
-.p-more code,.pts code{font:400 .88em var(--mono);color:var(--blue)}
-.pts{margin-top:18px;display:grid;gap:10px}
-.pts li{position:relative;padding-left:20px;font-size:15px;line-height:1.5;color:var(--mu)}
-.pts li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:2px;background:var(--c)}
-.pts b{color:#fff;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chips li{padding:4px 10px;font:400 12.5px var(--mono);color:var(--tx);background:var(--raised);border:1px solid var(--line)}
-.proj .chips{margin-top:18px}
-.proj .chips .on{color:var(--night);background:var(--gold);border-color:var(--gold);font-weight:700}
-.proj .btns{margin-top:24px}
-.shot{display:block;border:1px solid var(--rule);background:var(--night);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--line);transition:border-color .2s}
-.shot:hover{border-color:var(--c)}
-.shot img{width:100%;height:auto;aspect-ratio:16/9}
-.cap{margin-top:14px;font:400 12px var(--mono);letter-spacing:.06em;color:var(--dim)}
-
-/* ---------- the timeline: the journey, then the resume ---------- */
-#journey{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tl{position:relative;display:grid;gap:14px}
-.tl::before{content:"";position:absolute;left:147px;top:26px;bottom:26px;width:1px;background:var(--rule)}
-.beat{--c:var(--blue);position:relative;display:grid;grid-template-columns:148px minmax(0,1fr);align-items:start}
-.beat.lock{--c:var(--gold)}
-.beat::before{content:"";position:absolute;left:142px;top:27px;width:11px;height:11px;transform:rotate(45deg);background:var(--night);border:1.5px solid var(--c)}
-.yr{padding:20px 30px 0 0;text-align:right;font:500 13px/1.2 var(--mono);letter-spacing:.14em;color:var(--c)}
-.beat .card{margin-left:30px;padding:20px 24px 22px}
-.beat h3{font:600 20px/1.25 var(--head);letter-spacing:.02em;color:#fff}
-.beat p{margin-top:8px;color:var(--mu);max-width:720px}
-
-/* where the career starts: a second section heading, hung off the rail */
-.mark{margin:44px 0 12px 147px}
-.mark .sec-h{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-end;justify-content:space-between;margin-bottom:0;padding-left:31px}
-/* jobs are stations, so they take the plot's hexes in place of the diamonds */
-.stn{--x:147.5px}
-.stn::before,.stn::after{content:"";position:absolute;z-index:1;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
-.beat.stn::before{left:calc(var(--x) - 8px);top:25px;width:16px;height:14px;transform:none;border:0;background:var(--c)}
-.stn::after{left:calc(var(--x) - 6px);top:26.75px;width:12px;height:10.5px;background:var(--night)}
-.jr{margin-top:4px;font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-/* Esper runs alongside the jobs after it, on a branch of its own */
-.fork{--x:163.5px}
-.br{position:absolute;left:163px;top:0;bottom:-14px;width:1px;background:var(--rule)}
-.fork .br{top:18px}
-.fork .br::before{content:"";position:absolute;right:0;bottom:100%;width:16px;height:16px;background:linear-gradient(to top right,transparent calc(50% - .6px),var(--rule) calc(50% - .6px),var(--rule) calc(50% + .6px),transparent calc(50% + .6px))}
-.last .br{bottom:26px}
-.side{display:grid;grid-template-columns:1fr 1.35fr 1.1fr .8fr;gap:14px;margin-top:44px}
-.side .card{padding:22px 22px 24px}
-.side h3{margin-bottom:14px;font:500 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
-.side .pdf p{margin-bottom:18px;font-size:15px;color:var(--mu)}
-.side .btn{display:block;text-align:center}
-.edu b{display:block;font:600 17px/1.3 var(--head);color:#fff}
-.edu span{display:block;margin-top:3px;font-size:14.5px;color:var(--mu)}
-.out{display:flex;flex-wrap:wrap;gap:8px 20px}
-.out a{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--blue)}
-.out a:hover{color:#fff}
-
-/* ---------- footer ---------- */
-footer{padding:36px 0 44px;background:var(--night);border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
-footer p{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-
-/* ---------- smaller screens ---------- */
 @media (max-width:900px){
-  section{padding:72px 0}
-  .hero-in{grid-template-columns:minmax(0,1fr) 200px;gap:28px;align-items:start}
-  .me{--p:150px;width:200px;margin-top:40px}
-  .me::after{content:"HOME \00B7  ON STATION"}
-  .sig{width:min(420px,100%)}
-  .teams{grid-column:1/-1}
-  .side{grid-template-columns:1fr 1fr}
-  .side .pdf{grid-column:1/-1}
-  .side .pdf + .card{grid-row:span 2}
-  .proj,.proj.flip{grid-template-columns:1fr;gap:28px}
-  .proj.flip .p-txt{order:0}
-  .proj + .proj{margin-top:72px}
+  .wrap{padding:0 28px}
+  .hero .wrap{display:block;min-height:0;padding-top:48px;padding-bottom:130px}
+  .say{width:auto;max-width:600px}
+  .teams h2{font-size:25px}
+  .name{width:100%;margin-left:-4px}
+  .me{position:relative;right:auto;bottom:auto;width:min(440px,100%);height:auto;margin:8px auto 0}
+  .hero{background:radial-gradient(ellipse 120% 62% at 50% 76%,var(--backdrop) 36%,var(--slate) 72%,var(--deep) 100%)}
+  main.wrap{padding-top:32px;padding-bottom:80px}
+  .about{padding:26px 0 56px;font-size:19px}
+  .made{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .wrap{padding:0 18px}
-  .snav{right:auto;left:50%;top:auto;bottom:14px;transform:translateX(-50%);padding:0 6px;background:rgba(4,6,11,.92);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .snav ul{display:flex;gap:0}
-  .snav a{padding:11px 8px;font-size:10.5px;letter-spacing:.08em}
-  .snav a span{opacity:1;transform:none;padding:0;background:none;border:0}
-  .snav a::after{content:none}
-  footer{padding-bottom:84px}
-  .hero{min-height:0}
-  .hero-in{display:block;padding-top:36px;padding-bottom:28px}
-  .me{display:none}
-  .sig{width:min(340px,92vw);margin-left:-4px}
-  .now-l{margin-top:20px}
-  .now-p{font-size:16.5px}
-  .teams{grid-template-columns:1fr;gap:8px;margin-top:14px}
-  .team{padding:12px 14px}
-  .team p{margin-top:4px;font-size:14px}
-  .hero .btns{margin-top:18px}
-  .btn{padding:10px 14px;font-size:12px}
-  section{padding:56px 0}
-  .sec-h{margin-bottom:30px}
-  .lede{font-size:16.5px}
-  .tl::before{left:5px}
-  .beat{grid-template-columns:1fr}
-  .beat::before{left:0;top:9px}
-  .yr{padding:6px 0 8px 28px;text-align:left}
-  .beat .card{margin-left:28px;padding:16px 18px 18px}
-  .mark{margin:28px 0 8px 5px}
-  .mark .sec-h{padding-left:23px}
-  .stn{--x:5.5px}
-  .beat.stn::before{top:7px}
-  .stn::after{top:8.75px}
-  .fork{--x:18.5px}
-  .fork .yr{padding-left:34px}
-  .br{left:18px}
-  .fork .br{top:4px}
-  .fork .br::before{width:13px;height:13px}
-  .side{grid-template-columns:1fr}
-  .p-logo{height:96px}
-  .p-line{font-size:17px}
+  body{font-size:17px}
+  .wrap{padding:0 22px}
+  .hero .wrap{padding-top:36px}
+  .role{margin-top:26px;font-size:25px}
+  .hero .links{margin-top:26px}
+  .links{gap:10px 26px}
+  .about{font-size:18px}
+  .teams{grid-template-columns:1fr;gap:22px;margin-top:24px}
+  .made{--logo:112px;gap:44px;padding-top:16px}
+  .made>div{gap:24px}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .sig path{animation:none;opacity:1;stroke-dashoffset:0}
-  .me::before{animation:none}
-  .js .rv{opacity:1;transform:none;transition:none}
+  .sig .sm,.sig .run{animation:none;opacity:1;stroke-dashoffset:0}
+  .links a:hover{animation:none}
 }
 </style>
 </head>
 <body>
-<canvas class="nav-bg" aria-hidden="true"></canvas>
-
-<nav class="snav" aria-label="Sections">
-  <ul>
-    <li><a href="#top"><span>Now</span></a></li>
-    <li><a href="#deckard"><span>Deckard</span></a></li>
-    <li><a href="#esper"><span>Esper</span></a></li>
-    <li><a href="#journey"><span>Journey</span></a></li>
-    <li><a href="#resume"><span>Resume</span></a></li>
-  </ul>
-</nav>
-
-<header class="hero" id="top">
-  <div class="hero-in wrap">
-    <div>
+<header class="hero">
+  <div class="wrap">
+    <div class="say">
       <h1 class="sr">David Allen</h1>
-      <svg class="sig" viewBox="20 150 2850 580" role="img" aria-label="David Allen, signed"><title>David Allen</title><defs><filter id="sig-gold" color-interpolation-filters="sRGB"><feFlood flood-color="#D4922C"/><feComposite in2="SourceAlpha" operator="in"/></filter><mask id="sig-m" maskUnits="userSpaceOnUse" x="0" y="0" width="2911" height="825"><g style="stroke:#fff"><path class="sm" pathLength="1" d="M45,255 C88,250 208,236 300,225 C392,214 508,194 600,187 C692,180 767,180 850,180 C933,180 1025,182 1100,187 C1175,192 1233,201 1300,210 C1367,219 1433,227 1500,240 C1567,253 1642,275 1700,290 C1758,305 1812,319 1850,330 C1888,341 1922,348 1930,355 C1938,362 1938,368 1900,375 C1862,382 1767,391 1700,400 C1633,409 1550,423 1500,430 C1450,437 1430,438 1400,441 C1370,444 1333,449 1320,451" style="--d:0.557s;--t:0.300s;--e:cubic-bezier(.3,.1,.7,.7)"/><path class="sm" pathLength="1" d="M1320,451 C1300,454 1240,465 1200,472 C1160,479 1100,489 1080,492" style="--d:0.054s;--t:0.857s;--e:linear;stroke-width:22"/><path class="sm" pathLength="1" d="M1080,492 C1057,495 1003,500 940,510 C877,520 773,538 700,553 C627,568 567,584 500,600 C433,616 367,634 300,650 C233,666 117,702 100,698 C83,694 158,650 200,625 C242,600 300,569 350,545 C400,521 442,501 500,480 C558,459 617,442 700,420 C783,398 917,368 1000,350 C1083,332 1142,321 1200,310 C1258,299 1314,290 1350,285 C1386,280 1423,275 1415,278 C1407,281 1336,294 1300,305 C1264,316 1233,330 1200,345 C1167,360 1133,378 1100,395 C1067,412 1028,434 1000,450 C972,466 942,480 930,488 C918,496 920,497 925,500 C930,503 939,508 960,507 C981,506 1022,499 1050,495 C1078,491 1105,488 1130,485 C1155,482 1178,486 1200,478 C1222,470 1268,436 1265,435 C1262,434 1202,460 1180,470 C1158,480 1120,492 1130,495 C1140,498 1232,488 1240,490 C1248,492 1173,505 1175,505 C1177,505 1242,488 1250,490 C1258,492 1213,516 1220,518 C1227,520 1260,508 1290,503 C1320,498 1362,494 1400,490 C1438,486 1496,483 1515,482" style="--d:0.889s;--t:0.911s;--e:cubic-bezier(.3,.3,.6,1)"/><path class="sm" pathLength="1" d="M1865,425 C1858,422 1852,400 1825,407 C1798,414 1732,446 1700,465 C1668,484 1648,502 1630,520 C1612,538 1595,557 1590,570 C1585,583 1592,591 1600,597 C1608,603 1616,610 1640,607 C1664,604 1712,593 1745,578 C1778,563 1808,538 1840,515 C1872,492 1912,462 1940,440 C1968,418 1997,396 2010,380 C2023,364 2032,342 2020,345 C2008,348 1965,382 1940,400 C1915,418 1893,432 1870,450 C1847,468 1818,488 1800,510 C1782,532 1768,564 1760,580 C1752,596 1747,600 1750,605 C1753,610 1758,619 1780,610 C1802,601 1850,570 1880,550 C1910,530 1937,508 1960,490 C1983,472 2003,457 2020,440 C2037,423 2048,405 2060,390 C2072,375 2100,345 2095,350 C2090,355 2048,395 2030,420 C2012,445 1999,479 1990,500 C1981,521 1970,546 1975,548 C1980,550 2002,526 2020,510 C2038,494 2073,454 2080,452 C2087,450 2065,485 2060,500 C2055,515 2048,540 2052,542 C2056,544 2074,520 2085,510 C2096,500 2112,481 2115,483 C2118,485 2086,518 2100,520 C2114,522 2163,503 2200,495 C2237,487 2270,478 2320,472 C2370,466 2437,462 2500,460 C2563,458 2642,457 2700,458 C2758,459 2821,466 2845,467" style="--d:0.75s;--t:1.95s"/></g></mask></defs><image href="assets/signed_name.svg" width="2911" height="825" filter="url(#sig-gold)" mask="url(#sig-m)"/></svg>
+      <div class="name" aria-hidden="true"><svg class="sig back" viewBox="20 150 2850 580"><mask id="run-m" maskUnits="userSpaceOnUse" x="2300" y="-600" width="12800" height="1500"><path class="run" pathLength="1" d="M2380,466 C2440,462 2570,458 2700,458 C2745,458 2800,461 2845,467 C3150,496 3480,640 3860,680 C4360,732 5000,600 5900,360 C7100,40 10000,-260 15000,-420"/></mask><path fill="#fff" mask="url(#run-m)" d="M2380,469.1L2406,468.3L2437,467.4L2474,466.7L2514,466.2L2558,465.2L2604,464.5L2651,464.0L2700,463.9L2717,464.0L2735,464.5L2754,465.2L2772,466.2L2791,467.5L2809,469.1L2827,470.9L2844,473.0L2928,483.7L3013,499.0L3099,518.1L3187,539.8L3277,563.3L3369,587.5L3463,611.5L3558,634.4L3656,655.1L3757,672.6L3859,686.1L3929,692.2L4000,696.1L4073,697.8L4147,697.4L4224,694.8L4303,690.2L4384,683.5L4468,674.8L4553,664.1L4641,651.4L4731,636.8L4824,620.3L4919,602.1L5017,582.1L5117,560.4L5221,537.2L5327,512.4L5436,486.1L5548,458.4L5663,429.2L5781,398.5L5902,366.5L5938,357.0L5975,347.5L6013,338.0L6052,328.5L6092,319.0L6133,309.5L6176,300.0L6219,290.5L6263,281.1L6308,271.6L6354,262.2L6402,252.7L6450,243.3L6499,234.0L6549,224.6L6601,215.3L6653,206.1L6707,196.9L6761,187.7L6817,178.6L6873,169.6L6931,160.6L6990,151.6L7050,142.7L7110,133.8L7172,125.0L7235,116.2L7299,107.4L7364,98.6L7431,89.9L7498,81.1L7566,72.4L7635,63.6L7706,54.9L7777,46.2L7850,37.5L7924,28.8L7998,20.2L8074,11.7L8151,3.2L8229,-5.2L8308,-13.5L8389,-21.8L8470,-29.9L8552,-38.1L8636,-46.2L8721,-54.3L8806,-62.4L8893,-70.5L8981,-78.6L9070,-86.7L9161,-94.9L9252,-103.0L9344,-111.2L9438,-119.2L9533,-127.2L9628,-135.1L9725,-142.8L9823,-150.5L9923,-158.0L10023,-165.4L10125,-172.8L10227,-180.1L10331,-187.4L10436,-194.8L10542,-202.1L10650,-209.4L10758,-216.7L10868,-223.8L10978,-230.9L11090,-237.8L11203,-244.6L11318,-251.2L11433,-257.6L11550,-264.0L11667,-270.3L11786,-276.7L11907,-283.1L12028,-289.5L12150,-296.0L12274,-302.4L12399,-308.8L12525,-315.0L12652,-321.1L12781,-327.1L12910,-332.9L13041,-338.7L13173,-344.4L13306,-350.2L13441,-356.1L13576,-362.0L13713,-367.9L13851,-373.6L13991,-379.2L14131,-384.5L14273,-389.6L14416,-394.5L14560,-399.3L14706,-404.0L14852,-408.8L15000,-413.6L15000,-426.4L14852,-421.6L14705,-416.6L14560,-411.5L14416,-406.2L14273,-400.9L14131,-395.6L13990,-390.3L13851,-385.2L13713,-380.1L13576,-375.0L13440,-369.7L13306,-364.2L13173,-358.6L13040,-352.7L12910,-346.8L12780,-340.7L12652,-334.6L12524,-328.6L12398,-322.5L12273,-316.4L12150,-310.3L12027,-304.0L11906,-297.6L11786,-291.0L11667,-284.2L11549,-277.3L11432,-270.3L11317,-263.3L11203,-256.2L11090,-249.2L10978,-242.2L10867,-235.3L10757,-228.4L10649,-221.4L10541,-214.4L10435,-207.2L10330,-199.9L10226,-192.6L10124,-185.1L10022,-177.5L9922,-170.0L9823,-162.3L9724,-154.7L9627,-147.1L9532,-139.6L9437,-132.0L9343,-124.4L9251,-116.8L9159,-109.1L9069,-101.3L8980,-93.4L8892,-85.4L8805,-77.2L8719,-69.0L8635,-60.7L8551,-52.3L8469,-43.9L8387,-35.4L8307,-26.9L8228,-18.4L8150,-9.9L8073,-1.4L7997,7.2L7922,15.7L7848,24.3L7776,32.9L7704,41.5L7634,50.2L7564,59.0L7496,67.8L7429,76.7L7363,85.6L7298,94.7L7234,103.7L7171,112.8L7109,121.9L7048,131.1L6988,140.2L6929,149.4L6872,158.6L6815,167.8L6759,176.9L6705,186.1L6651,195.3L6599,204.5L6547,213.6L6497,222.8L6448,232.0L6399,241.2L6352,250.5L6306,259.7L6260,269.0L6216,278.3L6173,287.6L6131,296.9L6089,306.3L6049,315.7L6010,325.1L5972,334.6L5934,344.0L5898,353.5L5777,385.6L5659,416.3L5544,445.6L5433,473.4L5324,499.6L5218,524.3L5115,547.3L5014,568.6L4916,588.2L4821,606.0L4729,622.2L4639,636.6L4551,649.2L4466,660.0L4383,668.9L4302,675.9L4224,680.8L4147,683.8L4073,684.6L4000,683.3L3929,679.7L3861,673.9L3758,660.7L3659,643.3L3561,622.6L3466,599.7L3372,575.6L3280,551.2L3190,527.7L3102,505.8L3015,486.8L2930,471.5L2846,461.0L2828,458.9L2810,457.1L2792,455.5L2773,454.3L2754,453.3L2735,452.6L2717,452.2L2700,452.1L2651,452.4L2604,452.9L2557,453.8L2514,454.8L2473,456.7L2437,458.7L2405,460.8L2380,462.9Z"/></svg><svg class="sig" viewBox="20 150 2850 580"><defs><filter id="sig-w" color-interpolation-filters="sRGB"><feFlood flood-color="#fff"/><feComposite in2="SourceAlpha" operator="in"/></filter><mask id="sig-m" maskUnits="userSpaceOnUse" x="0" y="0" width="2911" height="825"><g style="stroke:#fff"><path class="sm" pathLength="1" d="M45,255 C88,250 208,236 300,225 C392,214 508,194 600,187 C692,180 767,180 850,180 C933,180 1025,182 1100,187 C1175,192 1233,201 1300,210 C1367,219 1433,227 1500,240 C1567,253 1642,275 1700,290 C1758,305 1812,319 1850,330 C1888,341 1922,348 1930,355 C1938,362 1938,368 1900,375 C1862,382 1767,391 1700,400 C1633,409 1550,423 1500,430 C1450,437 1430,438 1400,441 C1370,444 1333,449 1320,451" style="--d:0.557s;--t:0.300s;--e:cubic-bezier(.3,.1,.7,.7)"/><path class="sm" pathLength="1" d="M1320,451 C1300,454 1240,465 1200,472 C1160,479 1100,489 1080,492" style="--d:0.054s;--t:0.857s;--e:linear;stroke-width:22"/><path class="sm" pathLength="1" d="M1080,492 C1057,495 1003,500 940,510 C877,520 773,538 700,553 C627,568 567,584 500,600 C433,616 367,634 300,650 C233,666 117,702 100,698 C83,694 158,650 200,625 C242,600 300,569 350,545 C400,521 442,501 500,480 C558,459 617,442 700,420 C783,398 917,368 1000,350 C1083,332 1142,321 1200,310 C1258,299 1314,290 1350,285 C1386,280 1423,275 1415,278 C1407,281 1336,294 1300,305 C1264,316 1233,330 1200,345 C1167,360 1133,378 1100,395 C1067,412 1028,434 1000,450 C972,466 942,480 930,488 C918,496 920,497 925,500 C930,503 939,508 960,507 C981,506 1022,499 1050,495 C1078,491 1105,488 1130,485 C1155,482 1178,486 1200,478 C1222,470 1268,436 1265,435 C1262,434 1202,460 1180,470 C1158,480 1120,492 1130,495 C1140,498 1232,488 1240,490 C1248,492 1173,505 1175,505 C1177,505 1242,488 1250,490 C1258,492 1213,516 1220,518 C1227,520 1260,508 1290,503 C1320,498 1362,494 1400,490 C1438,486 1496,483 1515,482" style="--d:0.889s;--t:0.911s;--e:cubic-bezier(.3,.3,.6,1)"/><path class="sm" pathLength="1" d="M1865,425 C1858,422 1852,400 1825,407 C1798,414 1732,446 1700,465 C1668,484 1648,502 1630,520 C1612,538 1595,557 1590,570 C1585,583 1592,591 1600,597 C1608,603 1616,610 1640,607 C1664,604 1712,593 1745,578 C1778,563 1808,538 1840,515 C1872,492 1912,462 1940,440 C1968,418 1997,396 2010,380 C2023,364 2032,342 2020,345 C2008,348 1965,382 1940,400 C1915,418 1893,432 1870,450 C1847,468 1818,488 1800,510 C1782,532 1768,564 1760,580 C1752,596 1747,600 1750,605 C1753,610 1758,619 1780,610 C1802,601 1850,570 1880,550 C1910,530 1937,508 1960,490 C1983,472 2003,457 2020,440 C2037,423 2048,405 2060,390 C2072,375 2100,345 2095,350 C2090,355 2048,395 2030,420 C2012,445 1999,479 1990,500 C1981,521 1970,546 1975,548 C1980,550 2002,526 2020,510 C2038,494 2073,454 2080,452 C2087,450 2065,485 2060,500 C2055,515 2048,540 2052,542 C2056,544 2074,520 2085,510 C2096,500 2112,481 2115,483 C2118,485 2086,518 2100,520 C2114,522 2163,503 2200,495 C2237,487 2270,478 2320,472 C2370,466 2437,462 2500,460 C2563,458 2642,457 2700,458 C2758,459 2821,466 2845,467" style="--d:0.75s;--t:1.95s"/></g></mask></defs><image href="assets/signed_name.svg" width="2911" height="825" filter="url(#sig-w)" mask="url(#sig-m)"/></svg></div>
       <p class="role">Director of Software Engineering <span>Fidelity Investments</span></p>
-      <div class="now-l"><i></i>Now · 2024 to today</div>
-      <p class="now-p">I lead two teams in fixed income:</p>
-      <div class="teams">
-        <div class="team"><b>Investment Tool Development</b><p>Tools for the portfolio managers, quants and traders behind more than $2.5T in assets under management.</p></div>
-        <div class="team"><b>User Experience Center of Excellence</b><p>UI components and standards for all of fixed income engineering.</p></div>
-      </div>
-      <div class="btns">
-        <a class="btn hot" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-        <a class="btn" href="https://www.linkedin.com/in/davidallen03264/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/doctorallen" target="_blank" rel="noopener">GitHub</a>
+      <ul class="teams">
+        <li><h2>Investment Tool Development</h2><p>Leading the team behind the tools used by fund managers, quants, and traders to invest more than $2.5T in assets under management.</p></li>
+        <li><h2>User Experience Center of Excellence</h2><p>Leading the team behind the UI components and standards for all of fixed income engineering.</p></li>
+      </ul>
+      <div class="links">
+        <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="https://www.linkedin.com/in/davidallen03264/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/doctorallen" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
-    <div class="me"><div class="photo"><img src="assets/headshot.jpg" alt="David Allen" width="640" height="746"></div></div>
+    <div class="me"><img src="assets/headshot-violet.jpg" alt="David Allen" width="640" height="746"></div>
   </div>
 </header>
 
-<main>
-<section id="work">
-  <div class="wrap">
-    <div class="sec-h rv">
-      <div class="eyebrow"><span class="tm" data-g="work" aria-hidden="true">DCK-01</span> &middot; For VS Code</div>
-      <h2>Stuff I've made</h2>
+<main class="wrap">
+  <section class="about" aria-label="Background">
+    <p>I've been writing software since 2005. Before Fidelity I built and led the engineering team at Datamura Solutions, taught a full-stack bootcamp at the University of New Hampshire, and spent seven years at The Atom Group building software for more than 100 clients.</p>
+    <p>I'm also the founder of Esper Innovations, and I live in New Hampshire.</p>
+  </section>
+  <section class="made" aria-label="Personal projects">
+    <div>
+      <h3><img src="assets/deckard-lockup.svg" alt="Deckard" width="150" height="150"></h3>
+      <div>
+        <p>A local-first second brain for the Markdown notes already in your VS Code workspace.</p>
+        <div class="links"><a href="https://marketplace.visualstudio.com/items?itemName=esperinnovations.deckard-notes" target="_blank" rel="noopener" aria-label="Deckard on the VS Code Marketplace">VS Code Marketplace</a></div>
+      </div>
     </div>
-
-    <article class="proj" id="deckard">
-      <div class="p-txt rv">
-        <img class="p-logo" src="assets/deckard-lockup.svg" alt="" width="132" height="132">
-        <div class="kind">VS Code extension</div>
-        <h3>Deckard</h3>
-        <p class="p-line">A local-first second brain for the Markdown notes already in your workspace.</p>
-        <p class="p-more">Write <code>#tags</code>, <code>@people</code>, <code>[[links]]</code> and <code>- [ ] tasks</code> the way you always have. Deckard connects them into one index, without changing how your notes are written or sending them anywhere.</p>
-        <ul class="pts">
-          <li><b>Your notes stay yours.</b> Plain Markdown is the source of truth.</li>
-          <li><b>Tasks where you wrote them.</b> Checklist items become a Tasks view and a Kanban board.</li>
-          <li><b>Everything is connected.</b> Search pages, a notes graph and a sidebar of related notes.</li>
-        </ul>
-        <div class="btns">
-          <a class="btn hot" href="https://marketplace.visualstudio.com/items?itemName=esperinnovations.deckard-notes" target="_blank" rel="noopener">Marketplace</a>
-          <a class="btn" href="https://deckard.esperinnovations.com" target="_blank" rel="noopener">Read the guide</a>
-        </div>
+    <div>
+      <h3><img class="esper" src="assets/esper-themes-crop.svg" alt="Esper Themes" width="144" height="164"></h3>
+      <div>
+        <p>High-contrast, film-inspired color themes for Visual Studio Code.</p>
+        <div class="links"><a href="https://marketplace.visualstudio.com/items?itemName=esperinnovations.esper-themes" target="_blank" rel="noopener" aria-label="Esper Themes on the VS Code Marketplace">VS Code Marketplace</a></div>
       </div>
-      <div class="p-pic rv" style="--k:1">
-        <a class="shot" href="assets/shot-deckard-razorback.png" target="_blank" rel="noopener"><img src="assets/shot-deckard-razorback.png" alt="Deckard's Home page in VS Code: search, open tasks and an agenda of overdue items." width="1920" height="1080" loading="lazy"></a>
-        <p class="cap">Deckard's Home, in its Razorback look.</p>
-      </div>
-    </article>
-
-    <article class="proj flip" id="esper">
-      <div class="p-txt rv">
-        <img class="p-logo" src="assets/esper-themes-crop.svg" alt="" width="116" height="132">
-        <div class="kind">VS Code themes</div>
-        <h3>Esper Themes</h3>
-        <p class="p-line">High-contrast, film-inspired color themes for Visual Studio Code.</p>
-        <p class="p-more">Thirteen themes, from Starfleet console panels to a green phosphor cockpit. This page borrows from two of them.</p>
-        <ul class="chips"><li>LCARS</li><li>Q</li><li>Replicant</li><li>Oblivion</li><li>Synthwave</li><li>Tomcat</li><li>Fellowship</li><li class="on">Cooper</li><li class="on">Razorback</li><li>Bluey</li><li>Bluey Night</li><li>Helix</li><li>Mix</li></ul>
-        <ul class="pts">
-          <li><b>Q</b> deals a new dark palette on request. Every text pair it generates meets WCAG AA.</li>
-          <li><b>Mix</b> wears one theme's workbench around another theme's editor colors.</li>
-        </ul>
-        <div class="btns">
-          <a class="btn hot" href="https://marketplace.visualstudio.com/items?itemName=esperinnovations.esper-themes" target="_blank" rel="noopener">Marketplace</a>
-          <a class="btn" href="https://github.com/doctorallen/esper-themes" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-      <div class="p-pic rv" style="--k:1">
-        <a class="shot" href="assets/shot-esper-cooper.png" target="_blank" rel="noopener"><img src="assets/shot-esper-cooper.png" alt="VS Code in the Cooper theme: a TypeScript file in white and gold on a black editor." width="1920" height="1080" loading="lazy"></a>
-        <p class="cap">Cooper: white-on-black instrument readouts and Gargantua's gold.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="journey">
-  <div class="wrap">
-    <div class="sec-h rv">
-      <div class="eyebrow"><span class="tm" data-g="journey" aria-hidden="true">LOG-01</span> &middot; 1990s to now</div>
-      <h2>How I got here</h2>
-      <p class="lede">It started with a word processor and an orange screen.</p>
     </div>
-    <ol class="tl" role="list">
-      <li class="beat rv"><div class="yr">1990s<small>LOG-01</small></div><div class="card"><h3>Terminal Tetris</h3><p>Poking around the command line of my mom's Brother word processor, I found Tetris. I've been typing commands just to see what happens ever since.</p></div></li>
-      <li class="beat rv"><div class="yr">2004<small>LOG-02</small></div><div class="card"><h3>My first website</h3><p>At fourteen I had strong opinions about a James Bond game and a freewebs.com account. The site was very red, but it was out there, and that turned out to be the part that mattered.</p></div></li>
-      <li class="beat rv"><div class="yr">2006<small>LOG-03</small></div><div class="card"><h3>Hello, world</h3><p>Visual Basic class by day, and hours programming games at night after dishwashing shifts. Coming back as the teacher's assistant and helping classmates through it prepared me to teach a coding bootcamp 13 years later.</p></div></li>
-      <li class="beat rv"><div class="yr">2008<small>LOG-04</small></div><div class="card"><h3>Databases and business</h3><p>I started college studying game development, then switched majors for a path I could build a career on. It introduced me to databases and the business side of technology, and I've leaned on both ever since.</p></div></li>
-      <li class="beat rv"><div class="yr">2012<small>LOG-05</small></div><div class="card"><h3>Back to code</h3><p>My last year at Plymouth State brought four new languages and Vim on purpose. My senior thesis was the first thing I built for real people, and the campus actually used it.</p></div></li>
-      <li class="mark rv" id="resume">
-        <div class="sec-h">
-          <div>
-            <div class="eyebrow"><span class="tm" data-g="resume" aria-hidden="true">STN-01</span> &middot; 2012 to now</div>
-            <h2>Resume</h2>
-            <p class="lede">Writing software since 2005, from Flash games to more than a hundred client projects.</p>
-          </div>
-          <a class="btn hot" href="resume.pdf" target="_blank" rel="noopener">Download the PDF</a>
-        </div>
-      </li>
-      <li class="beat stn rv"><div class="yr">2012 – 2019<small>STN-01</small></div><div class="card"><h3>The Atom Group</h3><div class="jr">Senior software architect</div><p>Built software for more than 100 clients.</p></div></li>
-      <li class="beat stn rv"><div class="yr">2019 – 2020<small>STN-02</small></div><div class="card"><h3>University of New Hampshire</h3><div class="jr">Adjunct instructor</div><p>Instructed two cohorts of a six-month full-stack bootcamp.</p></div></li>
-      <li class="beat stn par fork rv"><i class="br" aria-hidden="true"></i><div class="yr">2020 – now<small>STN-03</small></div><div class="card"><h3>Esper Innovations</h3><div class="jr">Founder</div><p>Custom software and consulting for a range of clients.</p></div></li>
-      <li class="beat stn par rv"><i class="br" aria-hidden="true"></i><div class="yr">2022 – 2024<small>STN-04</small></div><div class="card"><h3>Datamura Solutions</h3><div class="jr">Director of Software Engineering</div><p>Built and led the team behind an operations and analytics platform for a Fortune 500 pharmaceutical company.</p></div></li>
-      <li class="beat stn par last rv"><i class="br" aria-hidden="true"></i><div class="yr">2024 – now<small>STN-05</small></div><div class="card"><h3>Fidelity Investments</h3><div class="jr">Director, Software Engineering</div><p>Leading Investment Tool Development and the User Experience Center of Excellence in fixed income.</p></div></li>
-    </ol>
-    <aside class="side">
-      <div class="card pdf rv"><h3>The full record</h3><p>Every role, project and stack, on two pages.</p><a class="btn hot" href="resume.pdf" target="_blank" rel="noopener">Download the PDF</a></div>
-      <div class="card rv"><h3>Toolkit</h3><ul class="chips"><li>JavaScript</li><li>TypeScript</li><li>Node</li><li>React</li><li>Vue</li><li>PHP</li><li>Laravel</li><li>Python</li><li>Go</li><li>SQL</li><li>AWS</li><li>Linux</li></ul></div>
-      <div class="card edu rv"><h3>Education</h3><b>Plymouth State University</b><span>B.S. Information Technology, 2012</span><span>Magna cum laude</span></div>
-      <div class="card rv"><h3>Elsewhere</h3><div class="out"><a href="https://www.linkedin.com/in/davidallen03264/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/doctorallen" target="_blank" rel="noopener">GitHub</a></div></div>
-    </aside>
-  </div>
-</section>
+  </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <p>David Allen · New Hampshire</p>
-    <div class="out">
-      <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-      <a href="https://www.linkedin.com/in/davidallen03264/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/doctorallen" target="_blank" rel="noopener">GitHub</a>
-          </div>
-  </div>
-</footer>
-
-<script>
-(function () {
-  // The tactical plot as the page's background: a tilted plane that turns slowly, with the page's
-  // sections as contacts. The ship burns to the contact for the section being read, and the side nav's
-  // current entry is tied to that contact by a leader line. One 2D canvas, a few hundred strokes a frame.
-  const cv = document.querySelector('.nav-bg');
-  const ctx = cv.getContext('2d');
-  const still = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const links = [...document.querySelectorAll('.snav a')];
-  const BLUE = '#9AD0EA', LINE = '#2F5F80', DIM = '#4F7A99', GREY = '#8A9AA8', GOLD = '#D4922C', GRID = '#17324A', FAINT = '#1F4260';
-  const R = 340, TILT = 0.5;
-  let cw = 0, ch = 0, dpr = 1, K = 1, dense = false, th = 0.6, last = 0, fade = null, edge = null, glow = 1, cur = 0, tie = null, pr = 0;
-  const C = { x: 0, y: 0 };
-  const P = (x, y, z) => { const c = Math.cos(th), s = Math.sin(th); return [C.x + (x * c - y * s) * K, C.y + (x * s + y * c) * K * TILT - z * K]; };
-  const node = (code, name, kind, px, py, pz) => ({ code, name, kind, px, py, pz });
-  const jobs = [node('STN-01', 'THE ATOM GROUP', 'job', -270, -110, 30), node('STN-02', 'UNH', 'job', -180, -225, -20), node('STN-03', 'ESPER INNOVATIONS', 'job', -30, -280, 40), node('STN-04', 'DATAMURA', 'job', 130, -250, 10), node('STN-05', 'FIDELITY', 'job', 265, -165, -30)];
-  // the flight log: one waypoint per beat of the journey, leading into the first station
-  const logs = [node('LOG-01', 'TERMINAL TETRIS', 'log', -105, 270, 40), node('LOG-02', 'FIRST WEBSITE', 'log', -195, 210, 65), node('LOG-03', 'HELLO, WORLD', 'log', -262, 130, 45), node('LOG-04', 'DATABASES', 'log', -296, 40, 70), node('LOG-05', 'BACK TO CODE', 'log', -300, -45, 40)];
-  jobs.concat(logs).forEach((n) => { n.quiet = true; });
-  const home = node('HOME', '', 'home', 0, 0, 0), deckard = node('DCK-01', 'DECKARD', 'project', 225, 60, 90), esper = node('ESP-01', 'ESPER THEMES', 'project', 70, 215, -40);
-  const nodes = jobs.concat(logs, [home, deckard, esper]);
-  // one contact per side nav entry, in the nav's order
-  const stops = { top: home, deckard, esper, journey: logs[0], resume: jobs[0] };
-  // the section headers read out the ship's range to their contact
-  const groups = { work: [deckard, esper], journey: logs, resume: jobs };
-  const tms = [...document.querySelectorAll('.tm')].map((el) => ({ el, g: groups[el.dataset.g] }));
-  const tele = () => tms.forEach(({ el, g }) => {
-    const on = g.includes(ship.target), n = on ? ship.target : g[0];
-    const d = Math.hypot(n.px - ship.p.x, n.py - ship.p.y, n.pz - ship.p.z) / 200;
-    const txt = n.code + ' \u00b7 ' + (on && !ship.burn ? 'ON STATION' : 'RANGE ' + d.toFixed(2) + ' AU' + (on ? ' \u00b7 BURN' : ''));
-    if (el.textContent !== txt) { el.textContent = txt; el.classList.toggle('on', on); }
-  });
-  const marks = links.map((a) => stops[a.getAttribute('href').slice(1)] || home);
-  // The ship is simulated as it is on the tactical plot: a position and a velocity, a drive of fixed acceleration, and a
-  // guidance law that aims for the velocity it can still kill before the target, so it brakes when it must and curves
-  // when it is diverted. It keeps its momentum when the section changes mid-flight.
-  const ACC = 80;
-  const ship = { p: { x: 0, y: 0, z: 0 }, v: { x: 0, y: 0, z: 0 }, target: home, burn: false, hdg: null, a: 0, thrust: 0, fade: 0, path: [], tick: 0 };
-  const guide = (p, v, tgt) => {
-    const dx = tgt.px - p.x, dy = tgt.py - p.y, dz = tgt.pz - p.z, dist = Math.hypot(dx, dy, dz);
-    if (dist < 3 && Math.hypot(v.x, v.y, v.z) < 18) return null;
-    const vmax = Math.sqrt(2 * ACC * dist) * 0.92, k = dist > 0 ? vmax / dist : 0;
-    const ex = dx * k - v.x, ey = dy * k - v.y, ez = dz * k - v.z, el = Math.hypot(ex, ey, ez);
-    // a dead band: close to the velocity it wants, it coasts rather than chattering the drive
-    if (el < 14) return { x: 0, y: 0, z: 0, on: false };
-    return { x: ex / el, y: ey / el, z: ez / el, on: true };
-  };
-  const stepNav = (p, v, tgt, dt) => { const g = guide(p, v, tgt); if (!g) return null; if (g.on) { v.x += g.x * ACC * dt; v.y += g.y * ACC * dt; v.z += g.z * ACC * dt; } p.x += v.x * dt; p.y += v.y * dt; p.z += v.z * dt; return g; };
-  // run the guidance ahead to draw the plan
-  const predict = () => {
-    const p = Object.assign({}, ship.p), v = Object.assign({}, ship.v), pts = [];
-    for (let i = 0; i < 900; i++) { if (!stepNav(p, v, ship.target, 0.02)) break; if (i % 2 === 0) pts.push({ x: p.x, y: p.y, z: p.z }); }
-    ship.path = pts;
-  };
-  // the plot's pinnace: a lean dart with a big bell and two tail fins
-  const pinnace = (thrust, t) => {
-    if (thrust > 0) {
-      const fl = (7 + 4 * Math.sin(t * 0.7)) * thrust;
-      ctx.fillStyle = 'rgba(212,146,44,.4)'; ctx.beginPath(); ctx.moveTo(-11, -3.2); ctx.lineTo(-11 - fl * 1.6, 0); ctx.lineTo(-11, 3.2); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#FFE2A8'; ctx.beginPath(); ctx.moveTo(-11, -1.6); ctx.lineTo(-11 - fl, 0); ctx.lineTo(-11, 1.6); ctx.closePath(); ctx.fill();
-    }
-    ctx.strokeStyle = GOLD; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-8, -3.5); ctx.lineTo(-5, -7); ctx.moveTo(-8, 3.5); ctx.lineTo(-5, 7); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(0, -2.2); ctx.lineTo(-8, -3.8); ctx.lineTo(-10.5, -2.6); ctx.lineTo(-10.5, 2.6); ctx.lineTo(-8, 3.8); ctx.lineTo(0, 2.2); ctx.closePath(); ctx.fillStyle = '#0A0D14'; ctx.fill(); ctx.stroke();
-    ctx.fillStyle = GOLD; ctx.fillRect(-12.5, -2, 2.4, 4);
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(9, 0); ctx.lineTo(5, -1); ctx.lineTo(5, 1); ctx.closePath(); ctx.fill();
-  };
-  const measure = () => { const a = links[cur]; if (!a || dense) { tie = null; return; } const r = a.getBoundingClientRect(); tie = { x: (window.matchMedia('(min-width:1400px)').matches ? r.left : r.right - 34) - 10, y: r.top + r.height / 2 }; };
-  const steer = (i, n) => {
-    cur = i; measure();
-    if (n === ship.target) return;
-    ship.target = n;
-    if (still) { ship.p = { x: n.px, y: n.py, z: n.pz }; ship.v = { x: 0, y: 0, z: 0 }; ship.burn = false; draw(0, 0); }
-    else { ship.burn = true; predict(); }
-  };
-
-  const resize = () => {
-    cw = cv.clientWidth; ch = cv.clientHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
-    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
-    const r = document.querySelector('.photo').getBoundingClientRect();
-    dense = !r.width; pr = 0;
-    if (dense) { C.x = cw * 0.82; C.y = ch * 0.13; K = Math.min(cw * 0.8, ch * 0.42) / R; }
-    else { C.x = r.left + r.width / 2; C.y = r.top + window.scrollY + r.height / 2; pr = r.width / 2; K = Math.min(cw * 0.34, ch * 0.56) / R; }
-    // the plot thins out under the text: leftwards on a wide screen, downwards on a phone
-    fade = dense ? ctx.createLinearGradient(0, ch * 0.17, 0, ch * 0.6) : ctx.createLinearGradient(0, 0, C.x - 60, 0);
-    fade.addColorStop(0, dense ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,.82)'); fade.addColorStop(1, dense ? 'rgba(0,0,0,.8)' : 'rgba(0,0,0,0)');
-    // and under the side nav
-    edge = ctx.createLinearGradient(cw - 170, 0, cw - 20, 0); edge.addColorStop(0, 'rgba(0,0,0,0)'); edge.addColorStop(1, 'rgba(0,0,0,.85)');
-    measure();
-  };
-  const mono = (sz, w) => (w || '500') + ' ' + sz + 'px "IBM Plex Mono", monospace';
-  const wide = (txt, x, y, align) => { ctx.textAlign = align || 'left'; if ('letterSpacing' in ctx) ctx.letterSpacing = '0.14em'; ctx.fillText(txt, x, y); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'; };
-  const ring = (r) => { ctx.beginPath(); for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2; const [x, y] = P(Math.cos(a) * r, Math.sin(a) * r, 0); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.closePath(); };
-  const seg = (a, b) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); };
-  const hex = (x, y, r) => { ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; if (i) ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); else ctx.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } ctx.closePath(); };
-  const curve = (pts) => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length - 1; i++) ctx.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]); ctx.stroke(); };
-
-  function draw(dt, now) {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cw, ch); ctx.lineWidth = 1;
-    // everything but the lock dims once the hero has scrolled away
-    const hot = Math.max(glow, 0.8);
-    ctx.globalAlpha = glow;
-    // dash-dot crosshair through HOME
-    ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.setLineDash([9, 4, 2, 4]); seg([0, C.y], [cw, C.y]); seg([C.x, 0], [C.x, ch]); ctx.setLineDash([]);
-    // the plane: grid clipped to the outer ring, range rings, bearing ticks
-    ctx.save(); ring(R); ctx.clip(); ctx.strokeStyle = GRID;
-    for (let g = -360; g <= 360; g += dense ? 90 : 60) { seg(P(g, -360, 0), P(g, 360, 0)); seg(P(-360, g, 0), P(360, g, 0)); }
-    ctx.restore();
-    ctx.font = mono(8);
-    [100, 200, 300].forEach((r, i) => { ctx.strokeStyle = i === 2 ? LINE : FAINT; ctx.setLineDash(i === 2 ? [] : [2, 5]); ring(r); ctx.stroke(); ctx.setLineDash([]); if (!dense || i === 2) { const [lx, ly] = P(r * 0.72 * Math.cos(0.8 - th), r * 0.72 * Math.sin(0.8 - th), 0); ctx.fillStyle = DIM; wide((r / 200).toFixed(1) + ' AU', lx, ly + 10); } });
-    for (let d = 0; d < 360; d += 10) { const a = d * Math.PI / 180, big = d % 90 === 0, o = R + (big ? 14 : 7); ctx.strokeStyle = big ? BLUE : LINE; seg(P(Math.cos(a) * R, Math.sin(a) * R, 0), P(Math.cos(a) * o, Math.sin(a) * o, 0)); if (big && !dense) { const [tx, ty] = P(Math.cos(a) * (R + 30), Math.sin(a) * (R + 30), 0); ctx.fillStyle = DIM; wide(String((360 - d) % 360).padStart(3, '0'), tx, ty + 3, 'center'); } }
-    if (!dense) [[-200, 100], [180, -120], [60, 260]].forEach(([gx, gy]) => { const [x, y] = P(gx, gy, 0); ctx.fillStyle = '#4A9AD0'; ctx.fillRect(x - 1.5, y - 1.5, 3, 3); ctx.fillStyle = DIM; ctx.font = mono(7); ctx.textAlign = 'left'; ctx.fillText(String(gx + 500).padStart(4, '0') + ' ' + String(gy + 500).padStart(4, '0'), x + 6, y - 4); });
-    nodes.forEach((n) => { [n.x, n.y] = P(n.px, n.py, n.pz); [n.fx, n.fy] = P(n.px, n.py, 0); });
-    // the flight log's dotted trail into the transit lane, the lane through the stations, and the link between what I made
-    ctx.strokeStyle = 'rgba(138,154,168,.4)'; ctx.setLineDash([1, 4]); curve(logs.concat(jobs[0]).map((n) => [n.fx, n.fy])); ctx.setLineDash([]);
-    ctx.strokeStyle = 'rgba(138,154,168,.6)'; curve(jobs.map((n) => [n.fx, n.fy]));
-    ctx.strokeStyle = 'rgba(47,95,128,.55)'; seg([deckard.fx, deckard.fy], [esper.fx, esper.fy]);
-
-    // the ship under way: integrate the guidance and swing the hull round to the thrust
-    const lock = ship.target; ship.tick++;
-    if (ship.burn) {
-      let g = null; for (let i = 0; i < 3; i++) { g = stepNav(ship.p, ship.v, lock, dt / 3); if (!g) break; }
-      if (!g) { ship.p = { x: lock.px, y: lock.py, z: lock.pz }; ship.v = { x: 0, y: 0, z: 0 }; ship.burn = false; ship.thrust = 0; ship.hdg = null; ship.path = []; }
-      else {
-        if ((ship.tick & 3) === 0) predict();
-        const sp = Math.hypot(ship.v.x, ship.v.y, ship.v.z) || 1, ux = g.on ? g.x : ship.v.x / sp, uy = g.on ? g.y : ship.v.y / sp, uz = g.on ? g.z : ship.v.z / sp;
-        // the drive points along the thrust; the hull swings round to it at a finite rate, which is the flip
-        const [hx, hy] = P(ship.p.x, ship.p.y, ship.p.z), [ax, ay] = P(ship.p.x + ux * 8, ship.p.y + uy * 8, ship.p.z + uz * 8);
-        const want = Math.atan2(ay - hy, ax - hx); if (ship.hdg === null) ship.hdg = want;
-        let d = want - ship.hdg; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
-        if (!g.on) d = 0; // coasting: hold the heading
-        ship.hdg += Math.min(Math.abs(d), 7 * dt) * Math.sign(d);
-        ship.a = ship.hdg; ship.thrust = g.on && Math.abs(d) <= 0.4 ? 1 : g.on ? 0.25 : 0;
-      }
-    }
-    const moving = ship.burn, [sx, sy] = P(ship.p.x, ship.p.y, ship.p.z);
-
-    // bodies: foot, stalk, marker, labels; nearest drawn last
-    nodes.slice().sort((p, q) => p.fy - q.fy).forEach((n) => {
-      const on = n === lock;
-      ctx.globalAlpha = on ? hot : glow;
-      if (n !== home) { ctx.strokeStyle = ctx.fillStyle = on ? GOLD : LINE; seg([n.fx, n.fy], [n.x, n.y]); ctx.beginPath(); ctx.ellipse(n.fx, n.fy, 2.5, 2.5 * TILT, 0, 0, Math.PI * 2); ctx.fill(); }
-      if (n.kind === 'job' || n.kind === 'project') {
-        hex(n.x, n.y, 7); ctx.fillStyle = '#04060B'; ctx.fill(); ctx.strokeStyle = on ? GOLD : n.kind === 'job' ? GREY : BLUE; ctx.lineWidth = on ? 1.5 : 1; ctx.stroke(); ctx.lineWidth = 1;
-        ctx.fillStyle = n.kind === 'job' ? GREY : BLUE; ctx.beginPath(); ctx.arc(n.x, n.y, 2.2, 0, Math.PI * 2); ctx.fill();
-      } else {
-        // the flight log and HOME are rings, not hexes
-        ctx.strokeStyle = on ? GOLD : n === home ? BLUE : GREY; ctx.lineWidth = on ? 1.5 : 1; ctx.beginPath(); ctx.arc(n.x, n.y, n === home ? 7 : 5, 0, Math.PI * 2); ctx.stroke(); ctx.lineWidth = 1;
-        ctx.fillStyle = on ? GOLD : n === home ? BLUE : GREY; ctx.beginPath(); ctx.arc(n.x, n.y, 1.6, 0, Math.PI * 2); ctx.fill();
-      }
-      const lx = n.x + 12;
-      if (on && !(n === home && pr)) { ctx.font = mono(9, '600'); const w = ctx.measureText(n.code).width + 12; ctx.fillStyle = GOLD; ctx.fillRect(lx, n.y - 19, w, 13); ctx.fillStyle = '#04060B'; ctx.textAlign = 'left'; ctx.fillText(n.code, lx + 6, n.y - 9); }
-      else if (!dense) { ctx.font = mono(8); ctx.fillStyle = DIM; wide(n.code, lx, n.y - 8); }
-      if (n.name && (on || (!dense && !n.quiet))) { ctx.font = mono(9); ctx.fillStyle = on ? '#fff' : n.kind === 'project' ? BLUE : GREY; wide(n.name, lx, n.y + 5); }
-    });
-    ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = fade; ctx.fillRect(0, 0, cw, ch); if (!dense) { ctx.fillStyle = edge; ctx.fillRect(cw - 170, 0, 170, ch); } ctx.globalCompositeOperation = 'source-over';
-
-    // over the fades: the plan, the lock brackets, the ship, and the leader out to the side nav
-    ctx.globalAlpha = hot;
-    if (moving) { ctx.strokeStyle = 'rgba(212,146,44,.67)'; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.moveTo(sx, sy); ship.path.forEach((q) => { const [x, y] = P(q.x, q.y, q.z); ctx.lineTo(x, y); }); ctx.stroke(); ctx.setLineDash([]); }
-    ctx.strokeStyle = GOLD; ctx.lineWidth = 1.2;
-    // HOME's lock goes round the headshot and follows it up the page
-    const big = lock === home && pr > 0, kx0 = lock.x, ky0 = big ? lock.y - window.scrollY : lock.y, ks = big ? pr + 34 : 14, ka = big ? 16 : 6;
-    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([qx, qy]) => { ctx.beginPath(); ctx.moveTo(kx0 + qx * ks, ky0 + qy * (ks - ka)); ctx.lineTo(kx0 + qx * ks, ky0 + qy * ks); ctx.lineTo(kx0 + qx * (ks - ka), ky0 + qy * ks); ctx.stroke(); });
-    ctx.lineWidth = 1;
-    if (tie) {
-      // out of the nav entry, a short run level with it, then straight to the nearest corner of the lock
-      const kx = tie.x - 26, bx = kx0 + (kx > kx0 ? ks : -ks), by = big ? Math.min(ky0 + ks, Math.max(ky0 - ks, tie.y)) : ky0 + (tie.y > ky0 ? ks : -ks);
-      ctx.globalAlpha = hot * 0.6; ctx.strokeStyle = GOLD; ctx.beginPath(); ctx.moveTo(tie.x, tie.y); ctx.lineTo(kx, tie.y); ctx.lineTo(bx, by); ctx.stroke();
-      ctx.globalAlpha = hot; ctx.fillStyle = GOLD; ctx.fillRect(tie.x - 1.5, tie.y - 1.5, 3, 3);
-    }
-    // the ship, on top of everything, only while it is under way; it fades out on arrival
-    if (moving) ship.fade = 1; else if (ship.fade > 0) ship.fade = Math.max(0, ship.fade - 0.08);
-    if (ship.fade > 0) { ctx.save(); ctx.globalAlpha = hot * ship.fade; ctx.translate(sx, sy); ctx.rotate(ship.a); ctx.scale(0.9, 0.9); pinnace(moving ? ship.thrust : 0, ship.tick); ctx.restore(); }
-    ctx.globalAlpha = 1;
-    if (still || (ship.tick & 7) === 0) tele();
-  }
-  const frame = (now) => {
-    const dt = Math.min(0.05, last ? (now - last) / 1000 : 0); last = now;
-    th += dt * 0.066;
-    draw(dt, now);
-    requestAnimationFrame(frame);
-  };
-  resize();
-  if (still) { draw(0, 0); if (document.fonts) document.fonts.ready.then(() => draw(0, 0)); } else requestAnimationFrame(frame);
-  let w = window.innerWidth;
-  window.addEventListener('resize', () => { if (window.innerWidth !== w || cv.clientHeight !== ch) { w = window.innerWidth; resize(); if (still) draw(0, 0); } });
-
-  // Side nav: mark the last section whose top has passed the upper third of the window, and point the plot at it.
-  const secs = links.map((a) => document.querySelector(a.getAttribute('href')));
-  // within the journey and the resume, each card is a contact of its own
-  const subs = { journey: [...document.querySelectorAll('.beat:not(.stn)')].map((el, i) => [el, logs[i]]), resume: [...document.querySelectorAll('.stn')].map((el, i) => [el, jobs[i]]) };
-  let held = null;
-  const spy = () => {
-    const line = window.innerHeight * 0.35;
-    let at = 0;
-    secs.forEach((m, i) => { if (m.getBoundingClientRect().top <= line) at = i; });
-    links.forEach((a, i) => {
-      a.classList.toggle('on', i === at);
-      if (i === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-    });
-    const g = Math.max(0.5, (dense ? 0.6 : 1) - 0.5 * window.scrollY / (window.innerHeight * 0.7));
-    const redraw = still && g !== glow;
-    glow = g;
-    let n = marks[at], card = null;
-    const sub = subs[links[at].getAttribute('href').slice(1)];
-    if (sub) {
-      // each card locks as it passes the reading line; if the page ends before the last one gets there, the
-      // locks are spread evenly over the scroll that is left, counted from where the nav link lands
-      const y = window.scrollY, end = document.documentElement.scrollHeight - window.innerHeight - 60;
-      const from = secs[at].getBoundingClientRect().top + y - 28;
-      const due = sub.map(([el]) => el.getBoundingClientRect().top + y - line), last = due[due.length - 1];
-      const squeeze = last > end && end > from ? (end - from) / (last - from) : 1;
-      let pick = sub[0]; sub.forEach((q, k) => { if (y >= (due[k] > from ? from + (due[k] - from) * squeeze : due[k])) pick = q; });
-      if (y >= end) pick = sub[sub.length - 1];
-      card = pick[0]; n = pick[1];
-    }
-    if (card !== held) { if (held) held.classList.remove('lock'); if (card) card.classList.add('lock'); held = card; }
-    if (at !== cur || !tie || n !== ship.target) steer(at, n);
-    if (redraw) draw(0, 0);
-  };
-  spy();
-  window.addEventListener('scroll', spy, { passive: true });
-  window.addEventListener('resize', spy);
-
-  const items = document.querySelectorAll('.rv');
-  if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('in')); return; }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  items.forEach((el) => io.observe(el));
-})();
-</script>
 </body>
 </html>
